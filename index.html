@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Auditor — free OTA commission statement auditor · Build It With AI</title>
+<meta name="description" content="Drop in your reservations, the booking channel's commission statement, and your own terms sheet. Commission on cancelled stays, double lines, rates past the contract — found, priced, cited. Free, offline, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build It With AI — free tools">
+<meta property="og:title" content="The Night Auditor — free OTA commission auditor">
+<meta property="og:description" content="Slept one night, billed for five. Every commission line has to earn its room. Free, offline, no sign-up.">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/night-auditor/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/night-auditor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Night Auditor — free tool, episode 54">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Night Auditor — free OTA commission auditor">
+<meta name="twitter:description" content="Slept one night, billed for five. Every commission line has to earn its room. Free, offline, no sign-up.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/night-auditor/og.png">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%234B2A4F"/><circle cx="16" cy="12" r="5.2" fill="none" stroke="%23E8C878" stroke-width="2.6"/><rect x="14.7" y="16" width="2.6" height="10" rx="1.3" fill="%23E8C878"/><rect x="17" y="20" width="4.4" height="2.4" rx="1.2" fill="%23E8C878"/><rect x="17" y="24" width="3.2" height="2.4" rx="1.2" fill="%23E8C878"/></svg>'>
+<style>
+:root{--bg:#f4efe6;--surface:#fdfaf3;--ink:#2a2026;--mute:#6d6066;--line:#e0d7c8;--brand:#4b2a4f;--brand-ink:#f6ead8;--key:#2e8c9e;--door:#5c3a2e;--door2:#44251d;--plate:#cdc4b2;--bad:#b03030;
+--f:"Iowan Old Style",Charter,Georgia,"Times New Roman",serif;--s:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--m:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#171019;--surface:#211826;--ink:#efe6ea;--mute:#b4a3ad;--line:#3a2c40;--door:#3c2620;--door2:#2a1813;--plate:#8d8273}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--s)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 70px}
+.allt{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--s);color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+h1{font-family:var(--f);font-variant-caps:small-caps;font-size:clamp(34px,6vw,52px);line-height:1.02;margin:18px 0 8px;letter-spacing:.01em}
+.eyebrow{font:700 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--key);margin-top:18px}
+.sub{color:var(--mute);font-size:18px;max-width:62ch}
+.doors{display:flex;gap:12px;align-items:flex-end;margin:26px 0 8px;overflow:hidden}
+.door{flex:none;width:76px;height:112px;border-radius:38px 38px 4px 4px;position:relative;background:linear-gradient(170deg,var(--door),var(--door2));box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
+.door .plate{position:absolute;top:13px;left:50%;transform:translateX(-50%);background:var(--plate);color:#2a2026;font:700 9px var(--m);padding:1px 5px;border-radius:3px}
+.door .hanger{position:absolute;left:50%;transform:translateX(-50%);top:58px;width:60px;border-radius:7px;padding:4px 3px;text-align:center;font:700 7.5px var(--m);color:#fff;background:var(--bad);line-height:1.25}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 10px}
+.btn{display:inline-block;text-decoration:none;border-radius:11px;padding:13px 22px;font:700 16px var(--s)}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.note{color:var(--mute);font-size:14px}
+h2{font-family:var(--f);font-variant-caps:small-caps;font-size:22px;margin:34px 0 8px}
+ul{padding-left:20px}
+li{margin:7px 0}
+a{color:var(--key)}
+code{font:13px var(--m);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.files li{list-style:none;margin:9px 0}
+.files{padding-left:0}
+footer{margin-top:44px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="allt" href="https://jonathangeorgegatz.github.io/tools/">← All free tools</a>
+  <div class="eyebrow">Build It With AI · Episode 54 · free forever, no sign-up</div>
+  <h1>The Night Auditor</h1>
+  <p class="sub">The booking channel's commission statement, audited against your own register and your own signed terms. Commission on a cancelled stay, the same stay billed twice, a rate past the contract, revenue your register never saw — found, priced, and cited by file and line. One HTML file. Runs offline. Nothing you drop on it leaves your machine.</p>
+  <div class="doors" aria-hidden="true">
+    <div class="door"><div class="plate">WF-9001</div><div class="hanger">PAST THE RATE</div></div>
+    <div class="door"><div class="plate">WF-9159</div><div class="hanger">NOBODY STAYED</div></div>
+    <div class="door"><div class="plate">WF-9002</div><div class="hanger">NOT YOUR GUEST</div></div>
+    <div class="door"><div class="plate">LS-9004</div><div class="hanger">BILLED TWICE</div></div>
+    <div class="door"><div class="plate">WF-9111</div><div class="hanger">NOBODY CAME</div></div>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="tool.html">Open the Night Auditor</a>
+    <a class="btn ghost" href="prompts.html">The exact prompts</a>
+    <a class="btn ghost" href="Night_Auditor_KIT.zip">Download everything (zip)</a>
+  </div>
+  <p class="note">Press “Try the sample inn” on the tool to see a full audit on made-up data — Harborlight Inn &amp; Cottages, a fictional twelve-room property with a year of planted problems.</p>
+
+  <h2>What's in the kit</h2>
+  <ul class="files">
+    <li>🛠 <a href="tool.html">tool.html</a> — the auditor. One file, works offline.</li>
+    <li>📜 <a href="SPEC.md">SPEC.md</a> — the written contract the page obeys: every rule, every tie-break.</li>
+    <li>🐍 <a href="checker.py">checker.py</a> — the independent second implementation (Python). Run: <code>python3 checker.py reservations.csv statement.csv terms.csv</code></li>
+    <li>🧪 <a href="v1.html">v1.html</a> + <a href="v2.html">v2.html</a> — both uncontracted builds, kept runnable, bugs intact (<a href="engine_v1.js">engine_v1.js</a> · <a href="engine_v2.js">engine_v2.js</a>).</li>
+    <li>🗂 <a href="sample/reservations.csv">sample/reservations.csv</a> · <a href="sample/statement.csv">statement.csv</a> · <a href="sample/terms.csv">terms.csv</a> · <a href="sample/wrecked_statement.csv">wrecked_statement.csv</a></li>
+    <li>⌨️ <a href="prompts.html">prompts.html</a> — the prompts from the episode, word for word.</li>
+  </ul>
+
+  <h2>Run it on your own statements</h2>
+  <ul>
+    <li>Export your reservation list (any system that can produce a CSV works; rename columns to match, or hand your file and the first prompt to an AI assistant).</li>
+    <li>Export or paste the channel's commission statement.</li>
+    <li>Write the terms file once: one row per channel — <code>Channel, Rate, Pay For</code> — where Pay For is <code>stays</code> or <code>all bookings</code>. Your contract or extranet settings page has both answers.</li>
+  </ul>
+
+  <footer>Made on the <a href="https://www.youtube.com/@jonathangatz">Build It With AI</a> channel. The tool reads your files and changes nothing. A flagged line is a question for your channel rep, not a verdict. Not legal or accounting advice. The sample inn and its booking channels are fictional.</footer>
+</div>
+</body>
+</html>

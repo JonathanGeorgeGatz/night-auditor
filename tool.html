@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Auditor · Build It With AI</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%234B2A4F"/><circle cx="16" cy="12" r="5.2" fill="none" stroke="%23E8C878" stroke-width="2.6"/><rect x="14.7" y="16" width="2.6" height="10" rx="1.3" fill="%23E8C878"/><rect x="17" y="20" width="4.4" height="2.4" rx="1.2" fill="%23E8C878"/><rect x="17" y="24" width="3.2" height="2.4" rx="1.2" fill="%23E8C878"/></svg>'>
+<!-- The Night Auditor — Build It With AI, Episode 54. One self-contained file: no network, no
+     account, nothing you drop here leaves your machine. Engine = window.NA (pure function). -->
+<style>
+:root{
+  --bg:#f4efe6; --surface:#fdfaf3; --surface-2:#efe8da; --ink:#2a2026; --mute:#6d6066; --dim:#97888f; --line:#e0d7c8;
+  --brand:#4b2a4f; --brand-ink:#f6ead8; --key:#2e8c9e;
+  --good:#1e7a4f; --good-bg:#e6f3eb; --warn:#a56a0c; --warn-bg:#f9efdc; --bad:#b03030; --bad-bg:#f9e7e4; --info:#2e6c9e; --info-bg:#e7eff7;
+  --door:#5c3a2e; --door2:#44251d; --plate:#cdc4b2;
+  --r:14px; --shadow:0 1px 2px rgba(42,22,40,.06),0 10px 26px -14px rgba(42,22,40,.25);
+  --f:"Iowan Old Style",Charter,Georgia,"Times New Roman",serif;
+  --s:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --m:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#171019; --surface:#211826; --surface-2:#2a1f30; --ink:#efe6ea; --mute:#b4a3ad; --dim:#7e6e79; --line:#3a2c40;
+  --good-bg:#12291c; --warn-bg:#2e2310; --bad-bg:#321416; --info-bg:#13222f;
+  --door:#3c2620; --door2:#2a1813; --plate:#8d8273;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -14px rgba(0,0,0,.65);}}
+:root[data-theme=dark]{--bg:#171019; --surface:#211826; --surface-2:#2a1f30; --ink:#efe6ea; --mute:#b4a3ad; --dim:#7e6e79; --line:#3a2c40;
+  --good-bg:#12291c; --warn-bg:#2e2310; --bad-bg:#321416; --info-bg:#13222f; --door:#3c2620; --door2:#2a1813; --plate:#8d8273;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -14px rgba(0,0,0,.65);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--s);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 28px}}
+h1,h2,.kcap{font-family:var(--f);font-variant-caps:small-caps;letter-spacing:.02em}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.bar b{font-family:var(--f);font-variant-caps:small-caps;font-size:19px;font-weight:700;letter-spacing:.03em}
+.bar .ep{font:600 11px var(--m);color:var(--dim);letter-spacing:.1em}
+.bar .sp{flex:1}
+.pill{font:600 11.5px var(--m);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.pill.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
+.lnk{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.lnk:hover{color:var(--ink)}
+@media(max-width:600px){.hide-s{display:none}}
+.allt-strip{display:none}
+@media (max-width:600px){.allt-strip{display:flex;align-items:center;gap:6px;position:relative;z-index:60;padding:10px max(16px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600;line-height:1.2;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}}
+@media print{.allt-strip{display:none!important}}
+.hero{padding:34px 0 10px}
+.eyebrow{font:700 11.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--key)}
+h1{font-size:clamp(30px,4.8vw,46px);line-height:1.04;margin:10px 0 10px;font-weight:700}
+.sub{color:var(--mute);font-size:17px;max-width:64ch;margin:0;font-family:var(--s)}
+.runner{height:10px;margin:18px 0 6px;border-radius:5px;background:
+  repeating-linear-gradient(45deg,var(--brand) 0 8px,color-mix(in srgb,var(--brand) 72%,var(--bg)) 8px 16px);opacity:.5}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid3{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:860px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+.drop{position:relative;padding:16px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .15s,background .15s;cursor:pointer;min-height:138px;display:flex;flex-direction:column;gap:6px}
+.drop:hover,.drop.over{border-color:var(--key);background:color-mix(in srgb,var(--key) 5%,var(--surface))}
+.drop.loaded{border-style:solid;border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.drop h3{margin:0;font-size:15px;font-family:var(--f);font-variant-caps:small-caps;letter-spacing:.02em}
+.drop .hint{color:var(--mute);font-size:13px}
+.drop .cols{font:11.5px var(--m);color:var(--dim)}
+.drop .state{margin-top:auto;font:600 13px var(--s);color:var(--good);min-height:17px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+.btn{appearance:none;border:0;border-radius:11px;padding:11px 18px;font:700 15px var(--s);cursor:pointer;transition:transform .1s,box-shadow .15s;min-height:42px}
+.btn.primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 6px 18px -8px var(--brand)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.dials{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.dial{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:176px}
+.dial label{font:700 10.5px var(--m);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.dial select{font:600 14px var(--s);color:var(--ink);background:transparent;border:0;outline:0;padding:0;min-height:26px}
+.banner{display:flex;gap:14px;align-items:flex-start;border-radius:var(--r);padding:16px 18px;margin:22px 0 14px;border:1px solid}
+.banner .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px}
+.banner h2{margin:0;font-size:20px}
+.banner p{margin:4px 0 0;color:var(--mute)}
+.banner.bad{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 35%,transparent)} .banner.bad .ic{background:var(--bad)} .banner.bad h2{color:var(--bad)}
+.banner.good{background:var(--good-bg);border-color:color-mix(in srgb,var(--good) 35%,transparent)} .banner.good .ic{background:var(--good)} .banner.good h2{color:var(--good)}
+.banner.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .banner.warn .ic{background:var(--warn)} .banner.warn h2{color:var(--warn)}
+/* THE CORRIDOR — one door per finding, hangers on the knobs */
+.corridor{position:relative;padding:20px 14px 0;overflow-x:auto;background:
+  linear-gradient(var(--surface) 82%,color-mix(in srgb,var(--brand) 26%,var(--surface)) 82%)}
+.doors{display:flex;gap:14px;align-items:flex-end;min-height:168px;padding-bottom:16px}
+.door{flex:none;width:92px;height:138px;border-radius:46px 46px 4px 4px;position:relative;
+  background:linear-gradient(170deg,var(--door),var(--door2));box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 4px 10px -4px rgba(0,0,0,.4)}
+.door .plate{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:var(--plate);color:#2a2026;
+  font:700 10px var(--m);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.door .knob{position:absolute;right:12px;top:64px;width:9px;height:9px;border-radius:50%;background:var(--plate)}
+.door .hanger{position:absolute;left:50%;transform:translateX(-50%);top:78px;width:74px;border-radius:8px;
+  padding:5px 4px 6px;text-align:center;font:700 8.5px var(--m);letter-spacing:.03em;color:#fff;line-height:1.25}
+.door .hanger::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:12px;height:12px;border:2.5px solid inherit;border-radius:50%;border-color:inherit;border-bottom-color:transparent}
+.door .hanger.bad{background:var(--bad);border-color:var(--bad)}
+.door .hanger.warn{background:var(--warn);border-color:var(--warn)}
+.door .amt{position:absolute;bottom:-1px;left:0;right:0;text-align:center;font:700 11px var(--m);color:#fff;
+  background:rgba(0,0,0,.32);padding:3px 0;border-radius:0 0 4px 4px}
+.door.more{display:grid;place-items:center;background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--line);color:var(--mute);font:700 13px var(--m)}
+.corridor .cap{font:600 11px var(--m);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;padding:0 2px 10px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:16px 16px 14px}
+.kpi .k{font:700 10.5px var(--m);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.kpi .v{font-size:27px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;font-family:var(--m);letter-spacing:-.02em}
+.kpi .d{color:var(--mute);font-size:12.5px;margin-top:3px}
+.kpi.hot .v{color:var(--bad)}
+.chs{display:grid;gap:12px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:760px){.chs{grid-template-columns:1fr 1fr}}
+.ch{padding:14px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch b{font-family:var(--f);font-variant-caps:small-caps;font-size:17px}
+.ch .t{font:600 11px var(--m);color:var(--dim)}
+.ch .leak{margin-left:auto;font:700 15px var(--m)}
+.ch .leak.hot{color:var(--bad)}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sec h2{margin:0;font-size:19px}
+.sec .n{font:600 12px var(--m);color:var(--dim)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 10.5px var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface-2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--m)}
+td .why{color:var(--mute);font-size:12.5px;margin-top:2px}
+td code{font:12px var(--m);color:var(--dim)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 10.5px var(--m);letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.info{background:var(--info-bg);color:var(--info)} .chip.good{background:var(--good-bg);color:var(--good)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:13.5px}
+.list li:last-child{border-bottom:0}
+.list code{font:12px var(--m);color:var(--dim);flex:none;min-width:70px}
+.audit{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.empty{padding:38px 18px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px;font-family:var(--f);font-variant-caps:small-caps}
+.fict{display:none;font:700 10.5px var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--warn);border:1px solid var(--warn);border-radius:7px;padding:4px 10px;vertical-align:2px}
+footer{color:var(--dim);font-size:13px;padding:30px 0 50px}
+footer a{color:var(--mute)}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bar,.actions,.dials,.grid3,.hero .sub,.runner,footer{display:none!important} body{background:#fff} .card{box-shadow:none}}
+</style>
+<meta name="description" content="Audit the booking channel's commission statement against your own register and signed terms. Free, offline, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build It With AI — free tools">
+<meta property="og:title" content="The Night Auditor — free OTA commission auditor">
+<meta property="og:description" content="Slept one night, billed for five. Every commission line has to earn its room. Free, offline, no sign-up.">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/night-auditor/tool.html">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/night-auditor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Night Auditor — free tool, episode 54">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Night Auditor — free OTA commission auditor">
+<meta name="twitter:description" content="Slept one night, billed for five. Every commission line has to earn its room. Free, offline, no sign-up.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/night-auditor/og.png">
+</head>
+<body>
+<a class="allt-strip" href="https://jonathangeorgegatz.github.io/tools/">← All free tools</a>
+<header class="bar"><div class="wrap">
+  <div class="logo"><svg width="17" height="17" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="11" r="5.2" stroke="#E8C878" stroke-width="2.6"/><rect x="14.7" y="15" width="2.6" height="11" rx="1.3" fill="#E8C878"/><rect x="17" y="19.5" width="4.4" height="2.4" rx="1.2" fill="#E8C878"/><rect x="17" y="23.5" width="3.2" height="2.4" rx="1.2" fill="#E8C878"/></svg></div>
+  <b>The Night Auditor</b><span class="ep hide-s">EPISODE 54</span>
+  <span class="pill ok hide-s">● runs offline · files stay on your computer</span>
+  <span class="sp"></span>
+  <a class="lnk hide-s" href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">More free tools</a>
+  <button class="btn ghost" id="theme" style="padding:7px 10px" aria-label="Toggle dark mode">◐</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Build It With AI · free tool · Episode 54</div>
+    <h1>Every commission line has to earn its room.</h1>
+    <p class="sub">Drop in your reservation list, the booking channel's commission statement, and your own one-page record of what each agreement says. Commission billed on a cancelled stay, billed twice, billed past the rate, or billed on revenue your register never saw — each gets found, priced, and cited. Nothing you drop here leaves your machine. <span class="fict" id="fict">sample business · fictional · problems planted to test the build</span></p>
+    <div class="runner" aria-hidden="true"></div>
+  </section>
+
+  <div class="grid3">
+    <label class="drop" id="dropA"><input type="file" accept=".csv,text/csv" id="fileA">
+      <h3>1 · Your reservations (CSV)</h3><div class="hint">The register of record — from your booking system or spreadsheet.</div>
+      <div class="cols">Reservation, Guest, Channel, Check In, Check Out, Room Revenue, Status, Cancelled On</div><div class="state" id="stateA"></div></label>
+    <label class="drop" id="dropB"><input type="file" accept=".csv,text/csv" id="fileB">
+      <h3>2 · The commission statement (CSV)</h3><div class="hint">The channel's bill — one row per charged line.</div>
+      <div class="cols">Line, Channel, Reservation, Guest, Stay Revenue, Commission</div><div class="state" id="stateB"></div></label>
+    <label class="drop" id="dropC"><input type="file" accept=".csv,text/csv" id="fileC">
+      <h3>3 · Your agreements (CSV)</h3><div class="hint">One row per channel: the rate you signed, and what it may bill for.</div>
+      <div class="cols">Channel, Rate, Pay For (stays / all bookings)</div><div class="state" id="stateC"></div></label>
+  </div>
+
+  <div class="dials">
+    <div class="dial"><label for="d_cancel">Late cancellation still owes</label><select id="d_cancel"><option value="0" selected>day-of only</option><option value="1">within 1 day</option><option value="3">within 3 days</option></select></div>
+    <div class="dial"><label for="d_slack">Rate-math forgiveness</label><select id="d_slack"><option value="0">$0 — every cent</option><option value="100" selected>$1 per line</option><option value="500">$5 per line</option></select></div>
+    <div class="dial"><label for="d_floor">Small-stuff shelf under</label><select id="d_floor"><option value="0">$0 — list everything</option><option value="500" selected>$5</option><option value="2500">$25</option></select></div>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="run" disabled>Audit the statement</button>
+    <button class="btn ghost" id="sample">Try the sample inn</button>
+    <span style="flex:1"></span>
+    <button class="btn ghost" id="csv" disabled>Download findings (CSV)</button>
+    <button class="btn ghost" id="print" disabled>Print / PDF</button>
+  </div>
+
+  <div id="out"><div class="card empty fade"><b>No audit yet</b>Load your three files, or press “Try the sample inn” to walk the corridor on made-up data.</div></div>
+
+  <footer>Made on the <a href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener">Build It With AI</a> channel. It reads your files and changes nothing. A flagged line is a question for your channel rep, not a verdict. Not legal or accounting advice. The sample inn (Harborlight Inn &amp; Cottages) and its booking channels are fictional.</footer>
+</main>
+
+<script>// The Night Auditor — final engine (Episode 54). All money in integer cents; rates in integer
+// basis points; dates in epoch days; every division through halfUpDiv so two implementations
+// cannot drift. window.NA.audit(reservationsCsv, statementCsv, termsCsv, settings) -> report.
+(function (root) {
+  "use strict";
+  const DEF = { lateCancelDays: 0, slack: 100, floor: 500 };
+
+  function splitCsv(text) {
+    const rows = [];
+    let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.length > 1 || (r[0] || "").trim() !== "");
+  }
+
+  const halfUpDiv = (a, b) => Math.floor((2 * a + b) / (2 * b));
+  const pctTenths = (part, base) => base ? halfUpDiv(part * 1000, base) : 0;
+
+  function money(s) {
+    const m = /^\s*\$?\s*(\d[\d,]*)(?:\.(\d{1,2}))?\s*$/.exec(s || "");
+    if (!m) return null;
+    const frac = m[2] ? (m[2].length === 1 ? +m[2] * 10 : +m[2]) : 0;
+    return parseInt(m[1].replace(/,/g, ""), 10) * 100 + frac;
+  }
+  const DIM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  function epochDay(s) {
+    const m = /^\s*(\d{4})-(\d{2})-(\d{2})\s*$/.exec(s || "");
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12) return null;
+    const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    const dim = mo === 2 && leap ? 29 : DIM[mo - 1];
+    if (d < 1 || d > dim) return null;
+    return Math.floor(Date.UTC(y, mo - 1, d) / 86400000);
+  }
+  function rateBp(s) {
+    const m = /^\s*(\d{1,3})(?:\.(\d{1,2}))?\s*%?\s*$/.exec(s || "");
+    if (!m) return null;
+    const frac = m[2] ? (m[2].length === 1 ? +m[2] * 10 : +m[2]) : 0;
+    const bp = +m[1] * 100 + frac;
+    return (bp > 0 && bp <= 10000) ? bp : null;
+  }
+  const fold = s => (s || "").trim().toLowerCase();
+  const fmtMoney = c => (c < 0 ? "-$" : "$") + Math.abs(c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtRate = bp => (bp % 100 === 0 ? String(bp / 100) : (bp / 100).toFixed(2).replace(/0$/, "")) + "%";
+  const fmtDays = n => n === 1 ? "1 day" : n + " days";
+
+  function headerIndex(rows, need, fileName) {
+    const h = rows[0].map(s => s.trim().toLowerCase());
+    const idx = {};
+    for (const n of need) {
+      idx[n] = h.indexOf(n);
+      if (idx[n] === -1) throw new Error("The " + fileName + " file is missing a “" + n + "” column.");
+    }
+    return idx;
+  }
+
+  function parse(resCsv, stmtCsv, termsCsv) {
+    const rRows = splitCsv(resCsv), sRows = splitCsv(stmtCsv), tRows = splitCsv(termsCsv);
+    if (rRows.length < 2 || sRows.length < 2 || tRows.length < 2)
+      throw new Error("Load all three files (or try the sample inn).");
+    const ri = headerIndex(rRows, ["reservation", "guest", "channel", "check in", "check out", "room revenue", "status", "cancelled on"], "reservations");
+    const si = headerIndex(sRows, ["line", "channel", "reservation", "guest", "stay revenue", "commission"], "statement");
+    const ti = headerIndex(tRows, ["channel", "rate", "pay for"], "terms");
+
+    const refusedRes = [], refusedStmt = [], refusedTerms = [];
+    const terms = new Map(); const termsOrder = [];
+    let termsRows = 0;
+    for (let r = 1; r < tRows.length; r++) {
+      termsRows++;
+      const row = tRows[r], line = r + 1;
+      const g = i => (row[i] || "").trim();
+      const ch = g(ti["channel"]);
+      if (!ch) { refusedTerms.push({ line, id: "(blank)", reason: "no channel" }); continue; }
+      if (terms.has(fold(ch))) { refusedTerms.push({ line, id: ch, reason: "duplicate channel — the first row was kept" }); continue; }
+      const bp = rateBp(g(ti["rate"]));
+      if (bp === null) { refusedTerms.push({ line, id: ch, reason: "rate unreadable: “" + g(ti["rate"]) + "”" }); continue; }
+      const pf = fold(g(ti["pay for"]));
+      if (pf !== "stays" && pf !== "all bookings") { refusedTerms.push({ line, id: ch, reason: "pay-for must be “stays” or “all bookings”: “" + g(ti["pay for"]) + "”" }); continue; }
+      terms.set(fold(ch), { channel: ch, rateBp: bp, payFor: pf });
+      termsOrder.push(fold(ch));
+    }
+
+    const res = new Map();
+    let resRows = 0;
+    for (let r = 1; r < rRows.length; r++) {
+      resRows++;
+      const row = rRows[r], line = r + 1;
+      const g = i => (row[i] || "").trim();
+      const id = g(ri["reservation"]);
+      if (!id) { refusedRes.push({ line, id: "(blank)", reason: "no reservation id" }); continue; }
+      if (res.has(fold(id))) { refusedRes.push({ line, id, reason: "duplicate reservation id — the first row was kept" }); continue; }
+      const channel = g(ri["channel"]);
+      if (!channel) { refusedRes.push({ line, id, reason: "no channel" }); continue; }
+      const ci = epochDay(g(ri["check in"])), co = epochDay(g(ri["check out"]));
+      if (ci === null) { refusedRes.push({ line, id, reason: "check-in unreadable: “" + g(ri["check in"]) + "”" }); continue; }
+      if (co === null) { refusedRes.push({ line, id, reason: "check-out unreadable: “" + g(ri["check out"]) + "”" }); continue; }
+      if (co <= ci) { refusedRes.push({ line, id, reason: "checkout on or before check-in" }); continue; }
+      const rev = money(g(ri["room revenue"]));
+      if (rev === null || rev <= 0) { refusedRes.push({ line, id, reason: "room revenue unreadable: “" + g(ri["room revenue"]) + "”" }); continue; }
+      const status = fold(g(ri["status"]));
+      if (status !== "stayed" && status !== "cancelled" && status !== "no-show") { refusedRes.push({ line, id, reason: "status must be stayed, cancelled or no-show: “" + g(ri["status"]) + "”" }); continue; }
+      const cxlRaw = g(ri["cancelled on"]);
+      let cxl = null;
+      if (status === "cancelled") {
+        cxl = epochDay(cxlRaw);
+        if (cxl === null) { refusedRes.push({ line, id, reason: "a cancellation with no readable date" }); continue; }
+      } else if (cxlRaw !== "") {
+        refusedRes.push({ line, id, reason: "a cancellation date on a non-cancelled row" }); continue;
+      }
+      res.set(fold(id), { id, guest: g(ri["guest"]), channel, channelF: fold(channel), ci, co, rev, status, cxl, cxlRaw });
+    }
+
+    const lines = [];
+    const held = [];
+    const seenLineIds = new Set();
+    let stmtRows = 0;
+    const byRes = new Map();   // resIdF -> first kept line record
+    for (let r = 1; r < sRows.length; r++) {
+      stmtRows++;
+      const row = sRows[r], line = r + 1;
+      const g = i => (row[i] || "").trim();
+      const id = g(si["line"]);
+      if (!id) { refusedStmt.push({ line, id: "(blank)", reason: "no line id" }); continue; }
+      if (seenLineIds.has(fold(id))) { refusedStmt.push({ line, id, reason: "duplicate line id — the first row was kept" }); continue; }
+      const channel = g(si["channel"]);
+      if (!channel) { refusedStmt.push({ line, id, reason: "no channel" }); continue; }
+      const rev = money(g(si["stay revenue"]));
+      if (rev === null || rev <= 0) { refusedStmt.push({ line, id, reason: "stay revenue unreadable: “" + g(si["stay revenue"]) + "”" }); continue; }
+      const comm = money(g(si["commission"]));
+      if (comm === null || comm <= 0) { refusedStmt.push({ line, id, reason: "no readable commission: “" + g(si["commission"]) + "”" }); continue; }
+      seenLineIds.add(fold(id));
+      const resId = g(si["reservation"]);
+      const rec = { id, channel, channelF: fold(channel), resId, resIdF: fold(resId), guest: g(si["guest"]), rev, comm };
+      if (resId && byRes.has(rec.resIdF)) {
+        const first = byRes.get(rec.resIdF);
+        if (first.channelF === rec.channelF && first.rev === rec.rev && first.comm === rec.comm) {
+          held.push({ line: id, id: resId });
+          continue;
+        }
+        rec.dupOf = first.id;
+      } else if (resId) {
+        byRes.set(rec.resIdF, rec);
+      }
+      lines.push(rec);
+    }
+    return { res, terms, termsOrder, lines, held, refusedRes, refusedStmt, refusedTerms, resRows, stmtRows, termsRows };
+  }
+
+  function audit(resCsv, stmtCsv, termsCsv, settings) {
+    const S = Object.assign({}, DEF, settings || {});
+    const P = parse(resCsv, stmtCsv, termsCsv);
+
+    const verdicts = [];
+    for (const L of P.lines) {
+      const T = P.terms.get(L.channelF);
+      const v = { line: L.id, reservation: L.resId, guest: L.guest, channel: L.channel, commission: L.comm, leakAmt: 0, flag: "", why: "" };
+      if (!T) {
+        v.flag = "NO AGREEMENT ON FILE";
+        v.why = "No “" + L.channel + "” row in your terms file — add one or ask who they are.";
+        verdicts.push(v); continue;
+      }
+      const R = L.resIdF ? P.res.get(L.resIdF) : null;
+      if (!R) {
+        v.flag = "NO RESERVATION ON FILE";
+        v.why = "Reservation “" + (L.resId || "—") + "” is on no kept register row.";
+        verdicts.push(v); continue;
+      }
+      if (R.channelF !== L.channelF) {
+        v.flag = "WRONG CHANNEL"; v.leakAmt = L.comm;
+        v.why = "Your register says this stay came through " + R.channel + " — " + L.channel + " billed it anyway.";
+        verdicts.push(v); continue;
+      }
+      if (L.dupOf) {
+        v.flag = "BILLED TWICE"; v.leakAmt = L.comm;
+        v.why = "Line " + L.dupOf + " already billed this reservation.";
+        verdicts.push(v); continue;
+      }
+      const chargeable = R.status === "stayed" || T.payFor === "all bookings" ||
+        (R.status === "cancelled" && (R.ci - R.cxl) <= S.lateCancelDays);
+      if (!chargeable) {
+        if (R.status === "cancelled") {
+          v.flag = "CANCELLED STAY BILLED"; v.leakAmt = L.comm;
+          v.why = "Cancelled " + R.cxlRaw + ", " + fmtDays(R.ci - R.cxl) + " before check-in — your agreement pays on stays.";
+        } else {
+          v.flag = "NO-SHOW BILLED"; v.leakAmt = L.comm;
+          v.why = "Marked no-show in your register — your agreement pays on stays.";
+        }
+        verdicts.push(v); continue;
+      }
+      const allowed = halfUpDiv(R.rev * T.rateBp, 10000);
+      const excess = L.comm - allowed;
+      if (excess > S.slack) {
+        v.flag = "OVER THE RATE"; v.leakAmt = excess;
+        v.why = L.rev !== R.rev
+          ? "Billed on " + fmtMoney(L.rev) + " of revenue; your register recorded " + fmtMoney(R.rev) + ". At " + fmtRate(T.rateBp) + " the agreement allows " + fmtMoney(allowed) + "."
+          : "At " + fmtRate(T.rateBp) + " of " + fmtMoney(R.rev) + " the agreement allows " + fmtMoney(allowed) + " — this line asks " + fmtMoney(L.comm) + ".";
+      } else if (excess < -S.slack) {
+        v.flag = "UNDERBILLED"; v.under = -excess;
+      } else {
+        v.flag = "CLEAN";
+      }
+      verdicts.push(v);
+    }
+
+    const LEAK_FLAGS = ["WRONG CHANNEL", "BILLED TWICE", "CANCELLED STAY BILLED", "NO-SHOW BILLED", "OVER THE RATE"];
+    const by = f => verdicts.filter(v => v.flag === f);
+    const sum = (arr, f) => arr.reduce((s, v) => s + f(v), 0);
+
+    const counts = {
+      resRows: P.resRows, stmtRows: P.stmtRows, termsRows: P.termsRows,
+      keptRes: P.res.size, keptLines: P.lines.length, held: P.held.length,
+      refusedRes: P.refusedRes.length, refusedStmt: P.refusedStmt.length, refusedTerms: P.refusedTerms.length,
+      clean: by("CLEAN").length, underbilled: by("UNDERBILLED").length,
+      wrongChannel: by("WRONG CHANNEL").length, billedTwice: by("BILLED TWICE").length,
+      cancelledBilled: by("CANCELLED STAY BILLED").length, noShowBilled: by("NO-SHOW BILLED").length,
+      overRate: by("OVER THE RATE").length,
+      parkedNoAgreement: by("NO AGREEMENT ON FILE").length, parkedNoReservation: by("NO RESERVATION ON FILE").length,
+      small: 0, notYetBilled: 0
+    };
+
+    const leakRows = verdicts.filter(v => LEAK_FLAGS.includes(v.flag));
+    const money_ = {
+      billedTotal: sum(verdicts, v => v.commission),
+      leak: sum(leakRows, v => v.leakAmt),
+      wrongChannelLeak: sum(by("WRONG CHANNEL"), v => v.leakAmt),
+      billedTwiceLeak: sum(by("BILLED TWICE"), v => v.leakAmt),
+      cancelledLeak: sum(by("CANCELLED STAY BILLED"), v => v.leakAmt),
+      noShowLeak: sum(by("NO-SHOW BILLED"), v => v.leakAmt),
+      overRateLeak: sum(by("OVER THE RATE"), v => v.leakAmt),
+      parkedTotal: sum(by("NO AGREEMENT ON FILE"), v => v.commission) + sum(by("NO RESERVATION ON FILE"), v => v.commission),
+      underbilledTotal: sum(by("UNDERBILLED"), v => v.under),
+      cleanCommission: sum(by("CLEAN"), v => v.commission),
+      notYetBilledTotal: 0, smallLeak: 0
+    };
+
+    // SMALL shelf
+    const smalls = leakRows.filter(v => v.leakAmt < S.floor);
+    counts.small = smalls.length;
+    money_.smallLeak = sum(smalls, v => v.leakAmt);
+
+    // NOT YET BILLED
+    const billedResIds = new Set();
+    for (const L of P.lines) if (L.resIdF) billedResIds.add(L.resIdF);
+    for (const h of P.held) billedResIds.add(fold(h.id));
+    const notYetRows = [];
+    for (const R of P.res.values()) {
+      const T = P.terms.get(R.channelF);
+      if (!T || R.status !== "stayed" || billedResIds.has(fold(R.id))) continue;
+      notYetRows.push({ reservation: R.id, guest: R.guest, expected: halfUpDiv(R.rev * T.rateBp, 10000) });
+    }
+    notYetRows.sort((a, b) => b.expected - a.expected || (a.reservation < b.reservation ? -1 : a.reservation > b.reservation ? 1 : 0));
+    counts.notYetBilled = notYetRows.length;
+    money_.notYetBilledTotal = sum(notYetRows, r => r.expected);
+    const notYet = { count: notYetRows.length, total: money_.notYetBilledTotal, top: notYetRows.slice(0, 5) };
+
+    // perChannel
+    const perChannel = P.termsOrder.map(k => {
+      const T = P.terms.get(k);
+      const chLines = verdicts.filter(v => fold(v.channel) === k && v.flag !== "NO AGREEMENT ON FILE");
+      return { channel: T.channel, rateBp: T.rateBp, payFor: T.payFor,
+        lines: chLines.length, commission: sum(chLines, v => v.commission),
+        leak: sum(chLines.filter(v => LEAK_FLAGS.includes(v.flag)), v => v.leakAmt) };
+    });
+
+    // findings / small ordering
+    const GROUPS = ["WRONG CHANNEL", "BILLED TWICE", "CANCELLED STAY BILLED", "NO-SHOW BILLED", "OVER THE RATE", "NO AGREEMENT ON FILE", "NO RESERVATION ON FILE"];
+    const gi = f => GROUPS.indexOf(f);
+    const keyAmt = v => LEAK_FLAGS.includes(v.flag) ? v.leakAmt : v.commission;
+    const ord = (a, b) => gi(a.flag) - gi(b.flag) || keyAmt(b) - keyAmt(a) || (a.line < b.line ? -1 : a.line > b.line ? 1 : 0);
+    const shape = v => ({ line: v.line, reservation: v.reservation, guest: v.guest, channel: v.channel, flag: v.flag, commission: v.commission, leakAmt: v.leakAmt, why: v.why });
+    const findings = verdicts.filter(v => (LEAK_FLAGS.includes(v.flag) && v.leakAmt >= S.floor) || v.flag === "NO AGREEMENT ON FILE" || v.flag === "NO RESERVATION ON FILE")
+      .sort(ord).map(shape);
+    const small = smalls.slice().sort(ord).map(shape);
+    const underbilled = by("UNDERBILLED").map(v => ({ line: v.line, reservation: v.reservation, amount: v.under }))
+      .sort((a, b) => b.amount - a.amount || (a.line < b.line ? -1 : a.line > b.line ? 1 : 0));
+
+    // self-audit
+    const tie1 = counts.keptRes + counts.refusedRes === counts.resRows;
+    const tie2 = counts.keptLines + counts.held + counts.refusedStmt === counts.stmtRows;
+    const tie3 = perChannel.length + counts.refusedTerms === counts.termsRows;
+    const tie4 = counts.clean + counts.underbilled + counts.wrongChannel + counts.billedTwice +
+      counts.cancelledBilled + counts.noShowBilled + counts.overRate +
+      counts.parkedNoAgreement + counts.parkedNoReservation === counts.keptLines;
+    const readd = money_.wrongChannelLeak + money_.billedTwiceLeak + money_.cancelledLeak + money_.noShowLeak + money_.overRateLeak;
+    const refound = sum(findings.filter(f => LEAK_FLAGS.includes(f.flag)), f => f.leakAmt) + sum(small, f => f.leakAmt);
+    const tie5 = readd === money_.leak && refound === money_.leak;
+    const shareRes = pctTenths(counts.refusedRes, counts.resRows);
+    const shareStmt = pctTenths(counts.refusedStmt, counts.stmtRows);
+    const shareTerms = pctTenths(counts.refusedTerms, counts.termsRows);
+    const shareOk = shareRes <= 100 && shareStmt <= 100 && shareTerms <= 100;
+    const trusted = tie1 && tie2 && tie3 && tie4 && tie5 && shareOk;
+
+    const leakPct_tenths = pctTenths(money_.leak, money_.billedTotal);
+    let banner;
+    if (!trusted) {
+      const reason = !shareOk ? "too many rows refused — fix the export and run it again" : "the audit's own arithmetic does not tie";
+      banner = { level: "bad", title: "DO NOT TRUST THIS AUDIT", text: "— " + reason + ". Findings withheld." };
+    } else if (leakPct_tenths > 50) {
+      banner = { level: "bad", title: "DISPUTE THIS STATEMENT", text: fmtMoney(money_.leak) + " of " + fmtMoney(money_.billedTotal) + " billed — " + (leakPct_tenths / 10).toFixed(1) + "% — has no agreement behind it: cancelled stays, double lines, rates past the contract, revenue your register never saw." };
+    } else if (leakPct_tenths > 20) {
+      banner = { level: "warn", title: "QUESTIONS BEFORE YOU PAY", text: fmtMoney(money_.leak) + " of " + fmtMoney(money_.billedTotal) + " billed — " + (leakPct_tenths / 10).toFixed(1) + "% — has no agreement behind it: cancelled stays, double lines, rates past the contract, revenue your register never saw." };
+    } else {
+      banner = { level: "good", title: "Nothing here worth a phone call", text: fmtMoney(money_.leak) + " in question — " + (leakPct_tenths / 10).toFixed(1) + "% of " + fmtMoney(money_.billedTotal) + " billed." };
+    }
+
+    const R = {
+      settings: S, counts, money: money_, leakPct_tenths,
+      perChannel, findings, small, underbilled, notYet,
+      held: P.held, refusedRes: P.refusedRes, refusedStmt: P.refusedStmt, refusedTerms: P.refusedTerms,
+      recon: { tie1, tie2, tie3, tie4, tie5, shareRes, shareStmt, shareTerms, trusted },
+      banner
+    };
+    if (!trusted) {
+      R.findings = []; R.small = []; R.underbilled = []; R.perChannel = [];
+      R.notYet = { count: 0, total: 0, top: [] };
+      const zc = Object.assign({}, counts);
+      for (const k of ["keptRes", "keptLines", "held", "clean", "underbilled", "wrongChannel", "billedTwice", "cancelledBilled", "noShowBilled", "overRate", "parkedNoAgreement", "parkedNoReservation", "small", "notYetBilled"]) zc[k] = 0;
+      R.counts = zc; R.held = [];
+      R.money = { billedTotal: 0, leak: 0, wrongChannelLeak: 0, billedTwiceLeak: 0, cancelledLeak: 0, noShowLeak: 0, overRateLeak: 0, parkedTotal: 0, underbilledTotal: 0, cleanCommission: 0, notYetBilledTotal: 0, smallLeak: 0 };
+      R.leakPct_tenths = 0;
+    }
+    return R;
+  }
+
+  root.NA = { audit, _money: money, _epochDay: epochDay, _rateBp: rateBp, _halfUpDiv: halfUpDiv, _fmtMoney: fmtMoney, _fmtRate: fmtRate };
+})(typeof window !== "undefined" ? window : (typeof module !== "undefined" ? module.exports : this));
+</script>
+<script>
+const SAMPLE_R = "Reservation,Guest,Channel,Check In,Check Out,Room Revenue,Status,Cancelled On\nR-0103,Yuki Haddad,Wayfarer Stays,2025-12-01,2025-12-03,640.00,stayed,\nR-0106,Ruben Hollander,Direct,2025-12-02,2025-12-04,330.00,cancelled,2025-11-19\nR-0109,Ruben Mortensen,Direct,2025-12-04,2025-12-08,560.00,stayed,\nR-0111,Silas Lindgren,Direct,2025-12-07,2025-12-08,165.50,stayed,\nR-0114,Nadia Ferris,Wayfarer Stays,2025-12-08,2025-12-10,280.00,stayed,\nR-0116,Marco Trelawney,Direct,2025-12-09,2025-12-10,235.00,stayed,\nR-0117,Bram Oyelaran,Wayfarer Stays,2025-12-09,2025-12-12,706.50,stayed,\nR-0119,Saskia Quint,Direct,2025-12-17,2025-12-19,330.00,stayed,\nR-0122,Otis Alvarez,Lanternstay,2025-12-17,2025-12-21,720.00,stayed,\nR-0125,Nadia Kovac,Direct,2025-12-21,2025-12-23,280.00,stayed,\nR-0126,Ines Whitlock,Wayfarer Stays,2025-12-24,2025-12-27,780.00,no-show,\nR-0127,Tamar Oyelaran,Direct,2025-12-24,2025-12-26,470.00,stayed,\nR-0130,Maren Ashworth,Wayfarer Stays,2025-12-27,2025-12-28,260.00,stayed,\nR-0132,Nadia Hollander,Direct,2025-12-28,2025-12-30,280.00,stayed,\nR-0134,Odette Solano,Wayfarer Stays,2025-12-29,2025-12-30,155.00,cancelled,2025-12-22\nR-0136,Silas Bell,Lanternstay,2025-12-29,2026-01-02,782.00,cancelled,2025-11-24\nR-0138,Lucia Ferris,Wayfarer Stays,2025-12-30,2026-01-03,1040.00,stayed,\nR-0139,Bram Macready,Lanternstay,2025-12-30,2026-01-02,630.00,cancelled,2025-12-09\nR-0141,Leopold Solano,Wayfarer Stays,2026-01-03,2026-01-06,630.00,stayed,\nR-0142,Maren Mortensen,Wayfarer Stays,2026-01-04,2026-01-06,640.00,stayed,\nR-0143,Sylvie Kovac,Lanternstay,2026-01-05,2026-01-07,420.00,stayed,\nR-0145,Clement Quint,Direct,2026-01-06,2026-01-11,900.00,stayed,\nR-0146,Ruben Marchetti,Wayfarer Stays,2026-01-08,2026-01-09,195.00,stayed,\nR-0149,Roscoe Dufresne,Lanternstay,2026-01-09,2026-01-11,640.00,stayed,\nR-0152,Ines Sorensen,Direct,2026-01-11,2026-01-15,560.00,stayed,\nR-0155,Oren Petrov,Lanternstay,2026-01-13,2026-01-15,280.00,cancelled,2025-12-18\nR-0157,Camille Mortensen,Direct,2026-01-13,2026-01-18,975.00,stayed,\nR-0160,Saskia Solano,Lanternstay,2026-01-14,2026-01-15,210.00,stayed,\nR-0162,Tamar Haddad,Direct,2026-01-14,2026-01-16,470.00,stayed,\nR-0165,Desmond Trelawney,Wayfarer Stays,2026-01-16,2026-01-20,560.00,stayed,\nR-0168,Casimir Lindgren,Direct,2026-01-17,2026-01-21,560.00,stayed,\nR-2121,Tamar Oyelaran,Wayfarer Stays,2026-01-17,2026-01-18,240.50,stayed,\nR-0170,Camille Kovac,Direct,2026-01-21,2026-01-24,961.50,stayed,\nR-0172,Sylvie Halvorsen,Wayfarer Stays,2026-01-21,2026-01-23,641.00,stayed,\nR-0173,Bram Kovac,Wayfarer Stays,2026-01-22,2026-01-23,155.00,stayed,\nR-0174,Gideon Halvorsen,Direct,2026-01-22,2026-01-23,235.50,stayed,\nR-0177,Mireille Petrov,Lanternstay,2026-01-25,2026-01-27,641.00,stayed,\nR-0180,Cordelia Lindgren,Lanternstay,2026-01-27,2026-01-28,155.00,cancelled,2026-01-12\nR-0181,Sylvie Vance,Wayfarer Stays,2026-01-29,2026-02-01,705.00,stayed,\nR-0183,Tamar Lindgren,Lanternstay,2026-01-31,2026-02-03,961.50,cancelled,2026-01-03\nR-0184,Oren Oyelaran,Direct,2026-02-05,2026-02-07,420.00,cancelled,2025-12-30\nR-0185,Bram Vance,Wayfarer Stays,2026-02-07,2026-02-09,641.00,cancelled,2026-01-15\nR-0188,Tamar Whitlock,Direct,2026-02-07,2026-02-08,235.50,stayed,\nR-0189,Ines Ashworth,Wayfarer Stays,2026-02-12,2026-02-14,310.00,stayed,\nR-0192,Theo Vance,Lanternstay,2026-02-13,2026-02-15,330.00,stayed,\nR-0185,Bram Vance,Wayfarer Stays,2026-02-07,2026-02-09,641.00,cancelled,2026-01-15\nR-0194,Otis Haddad,Direct,2026-02-13,2026-02-15,310.00,cancelled,2026-01-10\nR-2111,Hattie Whitlock,Wayfarer Stays,2026-02-13,2026-02-14,340.00,no-show,\nR-0195,Desmond Ostrander,Direct,2026-02-15,2026-02-16,235.00,cancelled,2026-02-02\nR-0196,Otis Dufresne,Direct,2026-02-15,2026-02-20,977.50,stayed,\nR-0198,Mireille Okafor,Wayfarer Stays,2026-02-16,2026-02-18,521.00,stayed,\nR-0201,Agnes Macready,Direct,2026-02-17,2026-02-18,235.00,stayed,\nR-0203,Lucia Brandvold,Lanternstay,2026-02-20,2026-02-21,180.00,stayed,\nR-0204,Petra Trelawney,Direct,2026-02-20,2026-02-22,421.00,stayed,\nR-0205,Mireille Alvarez,Direct,2026-02-21,2026-02-25,842.00,stayed,\nR-0207,Ruben Ashworth,Wayfarer Stays,2026-02-23,2026-02-24,155.00,stayed,\nR-0208,Maren Crane,Wayfarer Stays,2026-02-23,2026-02-24,140.00,stayed,\nR-0210,Yuki Brandvold,Wayfarer Stays,2026-02-24,2026-02-26,280.00,stayed,\nR-0213,Ruben Sorensen,Lanternstay,2026-02-26,2026-02-28,391.00,stayed,\nR-2118,Fergus Macready,Wayfarer Stays,2026-02-27,2026-02-28,140.00,stayed,\nR-0214,Hollis Quint,Wayfarer Stays,2026-03-01,2026-03-05,942.00,stayed,\nR-0215,Otis Peralta,Lanternstay,2026-03-02,2026-03-07,1052.50,stayed,\nR-0218,Emmett Sorensen,Lanternstay,2026-03-02,2026-03-03,140.00,cancelled,2026-02-27\nR-0220,Otis Trelawney,Direct,2026-03-04,2026-03-06,280.00,stayed,\nR-0221,Hollis Kovac,Lanternstay,2026-03-05,2026-03-07,310.00,stayed,\nR-0223,Oren Solano,Direct,2026-03-06,2026-03-08,520.00,stayed,\nR-0226,Clement Petrov,Direct,2026-03-07,2026-03-08,180.00,cancelled,2026-02-10\nR-0227,Maren Ostrander,Lanternstay,2026-03-10,2026-03-15,975.00,stayed,\nR-2115,Birgit Halvorsen,Lanternstay,2026-03-11,2026-03-12,210.00,stayed,\nR-0229,Agnes Bell,Wayfarer Stays,2026-03-13,2026-03-14,140.50,stayed,\nR-0230,Lucia Oyelaran,Direct,2026-03-13,2026-03-17,940.00,stayed,\nR-0231,Marco Hollander,Lanternstay,2026-03-14,2026-03-17,780.00,stayed,\nR-0232,Hollis Ostrander,Lanternstay,2026-03-15,2026-03-17,521.00,stayed,\nR-0233,Wren Lindgren,Lanternstay,2026-03-17,2026-03-19,310.00,cancelled,2026-02-24\nR-0235,Tamar Sorensen,Direct,2026-03-17,2026-03-20,465.00,stayed,\nR-0236,Camille Haddad,Lanternstay,2026-03-18,2026-03-19,210.00,stayed,\nR-0238,Fergus Vance,Direct,2026-03-19,2026-03-22,706.50,stayed,\nR-0241,Marco Grieg,Direct,2026-03-20,2026-03-21,195.00,stayed,\nR-2105,Ruben Alvarez,Wayfarer Stays,2026-03-20,2026-03-22,426.00,cancelled,2026-03-02\nR-0243,Nadia Okafor,Wayfarer Stays,2026-03-21,2026-03-23,311.00,stayed,\nR-0244,Nadia Bell,Direct,2026-03-21,2026-03-24,465.00,stayed,\nR-0247,Petra Okafor,Wayfarer Stays,2026-03-24,2026-03-25,260.00,stayed,\nR-0249,Saskia Trelawney,Lanternstay,2026-03-25,2026-03-27,360.00,stayed,\nR-0251,Maren Halvorsen,Lanternstay,2026-03-26,2026-03-27,180.00,stayed,\nR-0254,Hollis Hollander,Direct,2026-03-29,2026-04-03,702.50,stayed,\nR-0255,Lucia Peralta,Direct,2026-03-31,2026-04-03,705.00,stayed,\nR-0258,Tamar Fontaine,Wayfarer Stays,2026-03-31,2026-04-01,165.00,stayed,\nR-0260,Wren Brandvold,Wayfarer Stays,2026-04-02,2026-04-07,827.50,stayed,\nR-2113,Yuki Nakata,Wayfarer Stays,2026-04-03,2026-04-06,612.00,stayed,\nR-0262,Ines Lindgren,Wayfarer Stays,2026-04-04,2026-04-05,320.50,stayed,\nR-2130,Wren Ashworth,Lanternstay,2026-03-14,2026-03-12,310.00,stayed,\nR-0265,Desmond Whitlock,Lanternstay,2026-04-07,2026-04-09,640.00,stayed,\nR-0267,Cordelia Oyelaran,Lanternstay,2026-04-08,2026-04-10,520.00,stayed,\nR-0269,Linnea Lindgren,Wayfarer Stays,2026-04-08,2026-04-09,210.00,stayed,\nR-0270,Saskia Crane,Direct,2026-04-10,2026-04-12,310.00,stayed,\nR-0271,Silas Macready,Lanternstay,2026-04-10,2026-04-12,330.00,stayed,\nR-0272,Linnea Oyelaran,Lanternstay,2026-04-12,2026-04-16,1040.00,stayed,\nR-0273,Maren Nakata,Direct,2026-04-13,2026-04-15,330.00,stayed,\nR-0274,Agnes Ashworth,Direct,2026-04-15,2026-04-17,520.00,stayed,\nR-0277,Saskia Ostrander,Wayfarer Stays,2026-04-18,2026-04-22,942.00,stayed,\nR-2104,Elowen Quint,Wayfarer Stays,2026-04-18,2026-04-20,351.00,stayed,\nR-0278,Petra Dufresne,Direct,2026-04-21,2026-04-25,720.00,stayed,\nR-0280,Hattie Dufresne,Wayfarer Stays,2026-04-23,2026-04-26,540.00,stayed,\nR-0283,Pavel Haddad,Lanternstay,2026-04-24,2026-04-26,420.00,cancelled,2026-04-13\nR-0284,Tamar Dagostino,Wayfarer Stays,2026-04-24,2026-04-27,780.00,stayed,\nR-0285,Linnea Macready,Wayfarer Stays,2026-04-26,2026-04-27,140.50,stayed,\nR-0287,Camille Oyelaran,Direct,2026-04-27,2026-05-02,900.00,stayed,\nR-0288,Oren Mortensen,Lanternstay,2026-04-29,2026-05-03,660.00,stayed,\nR-0291,Desmond Ferris,Wayfarer Stays,2026-05-04,2026-05-06,390.00,stayed,\nR-0294,Jasper Trelawney,Lanternstay,2026-05-05,2026-05-07,420.00,stayed,\nR-2103,Noor Haddad,Lanternstay,2026-05-07,2026-05-09,428.00,stayed,\nR-0297,Noor Brandvold,Direct,2026-05-08,2026-05-10,280.00,stayed,\nR-0298,Hattie Brandvold,Wayfarer Stays,2026-05-09,2026-05-13,720.00,stayed,\nR-0300,Mireille Alvarez,Wayfarer Stays,2026-05-11,2026-05-13,390.00,stayed,\nR-0302,Clement Whitlock,Direct,2026-05-13,2026-05-17,780.00,stayed,\nR-0303,Mireille Ostrander,Wayfarer Stays,2026-05-13,2026-05-15,390.00,cancelled,2026-04-16\nR-0305,Silas Bell,Lanternstay,2026-05-14,2026-05-19,1175.00,stayed,\nR-0306,Agnes Macready,Direct,2026-05-14,2026-05-17,961.50,stayed,\nR-0308,Oren Nakata,Wayfarer Stays,2026-05-15,2026-05-17,360.00,stayed,\nR-2119,Mireille Fontaine,Direct,2026-05-16,2026-05-17,258.00,stayed,\nR-0311,Theo Dagostino,Direct,2026-05-17,2026-05-22,775.00,stayed,\nR-0314,Silas Kovac,Wayfarer Stays,2026-05-17,2026-05-22,825.00,stayed,\nR-0315,Maren Macready,Direct,2026-05-19,2026-05-22,420.00,stayed,\nR-0316,Pavel Mortensen,Lanternstay,2026-05-20,2026-05-23,586.50,stayed,\nR-0318,Vera Ferris,Lanternstay,2026-05-20,2026-05-23,420.00,stayed,\nR-0321,Tamar Mortensen,Wayfarer Stays,2026-05-21,2026-05-26,1600.00,stayed,\nR-0322,Leopold Crane,Wayfarer Stays,2026-05-22,2026-05-25,540.00,stayed,\nR-0324,Leopold Ostrander,Lanternstay,2026-05-22,2026-05-25,541.50,stayed,\nR-0326,Hattie Vance,Lanternstay,2026-05-24,2026-05-27,631.50,stayed,\nR-0327,Leopold Macready,Wayfarer Stays,2026-05-24,2026-05-26,470.00,stayed,\nR-0328,Oren Bell,Direct,2026-05-26,2026-05-28,331.00,stayed,\nR-0331,Roscoe Ashworth,Lanternstay,2026-05-26,2026-05-30,782.00,stayed,\nR-0334,Noor Brandvold,Wayfarer Stays,2026-05-27,2026-05-28,260.50,stayed,\nR-0337,Petra Petrov,Wayfarer Stays,2026-05-28,2026-05-29,260.00,stayed,\nR-0340,Leopold Sorensen,Direct,2026-05-30,2026-06-01,390.00,cancelled,2026-05-27\nR-0343,Emmett Lindgren,Wayfarer Stays,2026-05-30,2026-05-31,195.00,stayed,\nR-2110,Marco Peralta,Wayfarer Stays,2026-05-30,2026-05-31,260.00,cancelled,2026-05-30\nR-0346,Yuki Mortensen,Direct,2026-05-31,2026-06-02,330.00,stayed,\nR-0347,Wren Grieg,Lanternstay,2026-06-01,2026-06-03,471.00,stayed,\nR-0348,Tamar Marchetti,Wayfarer Stays,2026-06-01,2026-06-03,420.00,stayed,\nR-0349,Jasper Dufresne,Lanternstay,2026-06-02,2026-06-04,420.00,stayed,\nR-0351,Odette Fontaine,Lanternstay,2026-06-02,2026-06-05,705.00,cancelled,2026-05-19\nR-0352,Fergus Bell,Direct,2026-06-03,2026-06-07,660.00,stayed,\nR-2131,Casimir Bell,Wayfarer Stays,2026-04-22,2026-04-24,360.00,confirmed,\nR-0354,Silas Ostrander,Wayfarer Stays,2026-06-04,2026-06-07,630.00,stayed,\nR-0356,Otis Ostrander,Wayfarer Stays,2026-06-04,2026-06-06,280.00,stayed,\nR-0358,Otis Lindgren,Wayfarer Stays,2026-06-05,2026-06-07,391.00,stayed,\nR-0359,Noor Kovac,Lanternstay,2026-06-09,2026-06-10,320.00,stayed,\nR-0360,Bram Solano,Lanternstay,2026-06-09,2026-06-14,1050.00,stayed,\nR-0361,Mireille Petrov,Lanternstay,2026-06-10,2026-06-15,700.00,stayed,\nR-0364,Lucia Dagostino,Direct,2026-06-11,2026-06-15,1040.00,no-show,\nR-2102,Theo Brandvold,Direct,2026-06-11,2026-06-13,570.00,stayed,\nR-0366,Gideon Marchetti,Direct,2026-06-12,2026-06-13,320.00,stayed,\nR-0369,Yuki Mortensen,Direct,2026-06-12,2026-06-15,585.00,stayed,\nR-0370,Petra Mortensen,Wayfarer Stays,2026-06-13,2026-06-14,320.00,stayed,\nR-0371,Desmond Dagostino,Lanternstay,2026-06-14,2026-06-17,420.00,stayed,\nR-0373,Gideon Okafor,Direct,2026-06-15,2026-06-18,466.50,no-show,\nR-0374,Otis Solano,Wayfarer Stays,2026-06-16,2026-06-17,180.50,stayed,\nR-0375,Leopold Dagostino,Wayfarer Stays,2026-06-16,2026-06-20,782.00,stayed,\nR-0378,Noor Haddad,Wayfarer Stays,2026-06-17,2026-06-20,540.00,stayed,\nR-0381,Theo Alvarez,Lanternstay,2026-06-18,2026-06-20,470.00,stayed,\nR-0384,Elowen Grieg,Direct,2026-06-19,2026-06-21,330.00,stayed,\nR-2117,Lucia Solano,Lanternstay,2026-06-20,2026-06-22,390.00,stayed,\nR-0385,Cordelia Kovac,Direct,2026-06-23,2026-06-25,471.00,cancelled,2026-05-20\nR-0386,Wren Hollander,Lanternstay,2026-06-24,2026-06-26,390.00,cancelled,2026-05-23\nR-0388,Pavel Kovac,Lanternstay,2026-06-26,2026-06-28,310.00,stayed,\nR-0390,Ines Ostrander,Lanternstay,2026-06-26,2026-06-27,140.00,cancelled,2026-06-24\nR-0393,Tamar Sorensen,Wayfarer Stays,2026-06-27,2026-06-29,391.00,cancelled,2026-06-22\nR-0395,Hattie Mortensen,Lanternstay,2026-06-29,2026-06-30,180.00,stayed,\nR-0396,Noor Halvorsen,Wayfarer Stays,2026-06-29,2026-07-01,640.00,stayed,\nR-0398,Clement Halvorsen,Direct,2026-06-30,2026-07-02,390.00,stayed,\nR-0401,Jasper Vance,Lanternstay,2026-07-02,2026-07-07,1300.00,cancelled,2026-06-11\nR-0404,Jasper Ostrander,Lanternstay,2026-07-02,2026-07-04,360.00,stayed,\nR-0406,Casimir Ashworth,Wayfarer Stays,2026-07-04,2026-07-08,782.00,stayed,\nR-0409,Oren Kovac,Wayfarer Stays,2026-07-04,2026-07-06,641.00,stayed,\nR-0411,Bram Whitlock,Direct,2026-07-05,2026-07-07,360.00,stayed,\nR-0412,Odette Haddad,Lanternstay,2026-07-06,2026-07-08,390.00,cancelled,2026-06-20\nR-0415,Gideon Quint,Direct,2026-07-07,2026-07-12,700.00,no-show,\nR-0416,Ines Ostrander,Direct,2026-07-09,2026-07-12,420.00,stayed,\nR-2106,Saskia Mortensen,Wayfarer Stays,2026-07-09,2026-07-10,330.00,cancelled,2026-06-18\nR-0417,Tamar Bell,Wayfarer Stays,2026-07-11,2026-07-16,825.00,stayed,\nR-0419,Silas Halvorsen,Lanternstay,2026-07-11,2026-07-12,140.50,stayed,\nR-0420,Gideon Solano,Wayfarer Stays,2026-07-12,2026-07-16,942.00,stayed,\nR-0423,Otis Peralta,Direct,2026-07-12,2026-07-16,1280.00,stayed,\nR-0426,Birgit Bell,Lanternstay,2026-07-15,2026-07-18,540.00,stayed,\nR-0429,Nadia Sorensen,Wayfarer Stays,2026-07-18,2026-07-22,562.00,stayed,\nR-0431,Ines Quint,Wayfarer Stays,2026-07-19,2026-07-20,180.00,stayed,\nR-0434,Lucia Peralta,Lanternstay,2026-07-20,2026-07-24,780.00,cancelled,2026-06-06\nR-0437,Tamar Lindgren,Direct,2026-07-22,2026-07-24,640.00,cancelled,2026-06-30\nR-0439,Camille Okafor,Direct,2026-07-22,2026-07-24,420.00,stayed,\nR-0440,Linnea Fontaine,Wayfarer Stays,2026-07-23,2026-07-25,311.00,stayed,\nR-0441,Hollis Grieg,Lanternstay,2026-07-23,2026-07-25,471.00,stayed,\nR-0444,Bram Ferris,Wayfarer Stays,2026-07-25,2026-07-26,210.00,stayed,\nR-0447,Hattie Sorensen,Lanternstay,2026-07-25,2026-07-30,702.50,stayed,\nR-0450,Wren Halvorsen,Direct,2026-07-26,2026-07-27,140.50,stayed,\nR-2114,Clement Dufresne,Lanternstay,2026-07-26,2026-07-28,390.00,stayed,\nR-2132,Ines Vance,Wayfarer Stays,2026-06-02,2026-06-04,295.00,cancelled,\nR-0452,Oren Peralta,Direct,2026-07-28,2026-08-02,1602.50,stayed,\nR-0455,Sylvie Kovac,Direct,2026-07-28,2026-07-31,420.00,stayed,\nR-0458,Wren Dufresne,Direct,2026-07-29,2026-07-31,470.00,stayed,\nR-0459,Agnes Petrov,Direct,2026-07-29,2026-07-31,310.00,no-show,\nR-0462,Casimir Macready,Wayfarer Stays,2026-08-02,2026-08-04,310.00,stayed,\nR-0464,Leopold Sorensen,Direct,2026-08-03,2026-08-06,705.00,stayed,\nR-0467,Mireille Nakata,Lanternstay,2026-08-03,2026-08-05,280.00,stayed,\nR-2116,Anders Grieg,Lanternstay,2026-08-05,2026-08-06,185.00,stayed,\nR-0470,Leopold Bell,Wayfarer Stays,2026-08-07,2026-08-11,722.00,stayed,\nR-0472,Jasper Trelawney,Direct,2026-08-07,2026-08-11,720.00,stayed,\nR-0474,Maren Oyelaran,Wayfarer Stays,2026-08-08,2026-08-09,155.00,stayed,\nR-0476,Bram Halvorsen,Wayfarer Stays,2026-08-09,2026-08-11,280.00,cancelled,2026-07-01\nR-0477,Lucia Alvarez,Wayfarer Stays,2026-08-09,2026-08-14,977.50,stayed,\nR-0478,Hattie Alvarez,Direct,2026-08-10,2026-08-13,631.50,stayed,\nR-0480,Hattie Macready,Direct,2026-08-10,2026-08-11,180.00,stayed,\nR-0481,Vera Ashworth,Lanternstay,2026-08-11,2026-08-15,1040.00,stayed,\nR-0484,Pavel Dufresne,Lanternstay,2026-08-13,2026-08-14,165.00,no-show,\nR-0487,Linnea Nakata,Direct,2026-08-15,2026-08-16,260.00,cancelled,2026-07-02\nR-0490,Birgit Lindgren,Direct,2026-08-18,2026-08-19,260.00,stayed,\nR-0491,Jasper Halvorsen,Wayfarer Stays,2026-08-21,2026-08-22,320.00,stayed,\nR-2107,Pavel Kovac,Wayfarer Stays,2026-08-21,2026-08-24,582.00,cancelled,2026-08-12\nR-0493,Nadia Grieg,Lanternstay,2026-08-22,2026-08-24,420.00,stayed,\nR-0495,Agnes Quint,Wayfarer Stays,2026-08-23,2026-08-24,210.50,stayed,\nR-0498,Wren Crane,Wayfarer Stays,2026-08-23,2026-08-27,620.00,stayed,\nR-0501,Elowen Marchetti,Wayfarer Stays,2026-08-26,2026-08-29,540.00,stayed,\nR-0502,Elowen Quint,Lanternstay,2026-09-03,2026-09-05,330.00,stayed,\nR-0504,Vera Haddad,Wayfarer Stays,2026-09-04,2026-09-06,330.00,stayed,\nR-0506,Theo Kovac,Lanternstay,2026-09-07,2026-09-08,140.00,stayed,\nR-0508,Silas Bell,Wayfarer Stays,2026-09-09,2026-09-11,420.00,stayed,\nR-0510,Desmond Hollander,Direct,2026-09-10,2026-09-13,420.00,stayed,\nR-0511,Ruben Bell,Direct,2026-09-13,2026-09-16,960.00,stayed,\nR-2101,Camille Ostrander,Wayfarer Stays,2026-09-14,2026-09-15,320.00,stayed,\nR-0512,Cordelia Haddad,Wayfarer Stays,2026-09-15,2026-09-17,360.00,stayed,\nR-0515,Ruben Crane,Lanternstay,2026-09-16,2026-09-17,180.00,stayed,\nR-0516,Noor Fontaine,Direct,2026-09-18,2026-09-21,421.50,stayed,\nR-0519,Theo Grieg,Wayfarer Stays,2026-09-18,2026-09-19,260.00,stayed,\nR-0521,Cordelia Quint,Direct,2026-09-19,2026-09-23,1280.00,stayed,\nR-0522,Cordelia Hollander,Direct,2026-09-21,2026-09-24,585.00,stayed,\nR-0524,Elowen Grieg,Wayfarer Stays,2026-09-24,2026-09-27,781.50,stayed,\nR-0525,Yuki Oyelaran,Lanternstay,2026-09-24,2026-09-26,640.00,stayed,\nR-0526,Marco Hollander,Wayfarer Stays,2026-09-26,2026-09-30,620.00,cancelled,2026-08-12\nR-0529,Cordelia Trelawney,Lanternstay,2026-09-26,2026-09-28,310.00,stayed,\nR-2112,Desmond Okafor,Wayfarer Stays,2026-09-27,2026-09-28,302.00,no-show,\nR-0530,Desmond Sorensen,Direct,2026-09-29,2026-10-03,940.00,stayed,\nR-0531,Clement Oyelaran,Wayfarer Stays,2026-09-29,2026-09-30,195.00,stayed,\nR-0532,Oren Whitlock,Direct,2026-09-30,2026-10-01,165.00,stayed,\nR-0535,Birgit Bell,Direct,2026-09-30,2026-10-03,420.00,stayed,\nR-0537,Odette Oyelaran,Lanternstay,2026-10-02,2026-10-04,281.00,no-show,\nR-2108,Odette Lindgren,Wayfarer Stays,2026-10-02,2026-10-04,590.00,cancelled,2026-10-01\nR-0539,Maren Ferris,Lanternstay,2026-10-03,2026-10-08,700.00,stayed,\nR-0542,Agnes Bell,Wayfarer Stays,2026-10-03,2026-10-05,330.00,stayed,\nR-0545,Sylvie Petrov,Lanternstay,2026-10-05,2026-10-08,465.00,stayed,\nR-2133,Gideon Trelawney,Direct,2026-07-14,2026-07-16,comp,stayed,\nR-0547,Petra Macready,Wayfarer Stays,2026-10-06,2026-10-10,782.00,stayed,\nR-0549,Leopold Ostrander,Wayfarer Stays,2026-10-09,2026-10-12,420.00,stayed,\nR-0552,Mireille Macready,Wayfarer Stays,2026-10-14,2026-10-18,720.00,stayed,\nR-0555,Casimir Bell,Direct,2026-10-15,2026-10-16,165.50,stayed,\nR-0556,Birgit Alvarez,Wayfarer Stays,2026-10-16,2026-10-21,1175.00,stayed,\nR-0557,Maren Dufresne,Lanternstay,2026-10-17,2026-10-19,420.00,stayed,\nR-0559,Hattie Oyelaran,Direct,2026-10-17,2026-10-21,1040.00,stayed,\nR-0562,Maren Macready,Lanternstay,2026-10-18,2026-10-22,842.00,stayed,\nR-0563,Yuki Kovac,Lanternstay,2026-10-20,2026-10-22,310.00,stayed,\nR-0565,Nadia Alvarez,Direct,2026-10-21,2026-10-23,521.00,stayed,\nR-0568,Wren Nakata,Direct,2026-10-23,2026-10-26,465.00,stayed,\nR-0570,Linnea Dufresne,Direct,2026-10-23,2026-10-26,586.50,stayed,\nR-2109,Linnea Sorensen,Wayfarer Stays,2026-10-24,2026-10-26,640.00,cancelled,2026-10-21\nR-0571,Noor Kovac,Wayfarer Stays,2026-10-25,2026-10-26,155.00,stayed,\nR-0572,Desmond Halvorsen,Direct,2026-10-25,2026-10-29,620.00,stayed,\nR-0573,Camille Okafor,Wayfarer Stays,2026-10-26,2026-10-28,280.00,cancelled,2026-09-27\nR-0575,Oren Lindgren,Wayfarer Stays,2026-11-01,2026-11-02,235.00,stayed,\nR-0577,Roscoe Trelawney,Lanternstay,2026-11-05,2026-11-10,977.50,cancelled,2026-10-26\nR-0578,Emmett Quint,Wayfarer Stays,2026-11-05,2026-11-10,1300.00,stayed,\nR-0581,Otis Vance,Wayfarer Stays,2026-11-06,2026-11-09,496.50,stayed,\nR-0584,Silas Halvorsen,Wayfarer Stays,2026-11-07,2026-11-10,706.50,stayed,\nR-0585,Nadia Peralta,Wayfarer Stays,2026-11-08,2026-11-13,975.00,no-show,\nR-0588,Oren Quint,Direct,2026-11-10,2026-11-11,235.00,stayed,\nR-0589,Roscoe Peralta,Lanternstay,2026-11-11,2026-11-12,235.00,stayed,\nR-0592,Pavel Ferris,Wayfarer Stays,2026-11-11,2026-11-15,1040.00,stayed,\nR-0593,Anders Okafor,Wayfarer Stays,2026-11-14,2026-11-16,330.00,stayed,\nR-0594,Marco Kovac,Wayfarer Stays,2026-11-16,2026-11-17,210.00,stayed,\nR-0595,Hollis Brandvold,Direct,2026-11-18,2026-11-20,470.00,cancelled,2026-10-31\nR-0596,Yuki Dagostino,Lanternstay,2026-11-19,2026-11-21,640.00,stayed,\nR-0598,Agnes Solano,Wayfarer Stays,2026-11-21,2026-11-23,470.00,stayed,\nR-0599,Pavel Haddad,Direct,2026-11-22,2026-11-23,260.00,stayed,\nR-0602,Bram Fontaine,Direct,2026-11-24,2026-11-26,470.00,no-show,\nR-0603,Roscoe Solano,Wayfarer Stays,2026-11-25,2026-11-28,781.50,cancelled,2026-10-26\nR-0604,Camille Bell,Direct,2026-11-26,2026-11-28,521.00,stayed,\n";
+const SAMPLE_S = "Line,Channel,Reservation,Guest,Stay Revenue,Commission\nLS-0001,Lanternstay,R-0122,Otis Alvarez,720.00,129.60\nLS-0002,Lanternstay,R-0139,Bram Macready,630.00,113.40\nLS-0003,Lanternstay,R-0143,Sylvie Kovac,420.00,75.60\nLS-0004,Lanternstay,R-0149,Roscoe Dufresne,640.00,115.20\nLS-0005,Lanternstay,R-0155,Oren Petrov,280.00,50.40\nLS-0006,Lanternstay,R-0160,Saskia Solano,210.00,37.80\nLS-0007,Lanternstay,R-0177,Mireille Petrov,641.00,115.38\nLS-0008,Lanternstay,R-0183,Tamar Lindgren,961.50,173.07\nLS-0009,Lanternstay,R-0192,Theo Vance,330.00,59.40\nLS-0010,Lanternstay,R-0203,Lucia Brandvold,180.00,32.40\nLS-0011,Lanternstay,R-0213,Ruben Sorensen,391.00,70.38\nLS-0012,Lanternstay,R-0215,Otis Peralta,1052.50,189.45\nLS-0013,Lanternstay,R-0221,Hollis Kovac,310.00,55.80\nLS-0014,Lanternstay,R-0227,Maren Ostrander,975.00,175.50\nLS-0015,Lanternstay,R-0231,Marco Hollander,780.00,140.40\nLS-0016,Lanternstay,R-0232,Hollis Ostrander,521.00,93.78\nLS-0017,Lanternstay,R-0233,Wren Lindgren,310.00,55.80\nLS-0018,Lanternstay,R-0236,Camille Haddad,210.00,37.80\nLS-0019,Lanternstay,R-0249,Saskia Trelawney,360.00,64.80\nLS-0013,Lanternstay,R-0221,Hollis Kovac,310.00,55.80\nLS-0020,Lanternstay,R-0251,Maren Halvorsen,180.00,32.40\nLS-0021,Lanternstay,R-0265,Desmond Whitlock,640.00,115.20\nLS-0022,Lanternstay,R-0267,Cordelia Oyelaran,520.00,93.60\nLS-0023,Lanternstay,R-0271,Silas Macready,330.00,59.40\nLS-0024,Lanternstay,R-0272,Linnea Oyelaran,1040.00,187.20\nLS-0025,Lanternstay,R-0288,Oren Mortensen,660.00,118.80\nLS-0026,Lanternstay,R-0294,Jasper Trelawney,420.00,75.60\nLS-0027,Lanternstay,R-0305,Silas Bell,1175.00,211.50\nLS-0028,Lanternstay,R-0316,Pavel Mortensen,586.50,105.57\nLS-0029,Lanternstay,R-0318,Vera Ferris,420.00,75.60\nLS-0030,Lanternstay,R-0324,Leopold Ostrander,541.50,97.47\nLS-0031,Lanternstay,R-0326,Hattie Vance,631.50,113.67\nLS-0032,Lanternstay,R-0331,Roscoe Ashworth,782.00,140.76\nLS-0033,Lanternstay,R-0347,Wren Grieg,471.00,84.78\nLS-0034,Lanternstay,R-0349,Jasper Dufresne,420.00,75.60\nLS-0035,Lanternstay,R-0359,Noor Kovac,320.00,57.60\nLS-0036,Lanternstay,R-0360,Bram Solano,1050.00,189.00\nLS-0037,Lanternstay,R-0361,Mireille Petrov,700.00,126.00\nLS-0038,Lanternstay,R-0371,Desmond Dagostino,420.00,75.60\nLS-0039,Lanternstay,R-0381,Theo Alvarez,470.00,84.60\nLS-0040,Lanternstay,R-0386,Wren Hollander,390.00,70.20\nLS-0041,Lanternstay,R-0388,Pavel Kovac,310.00,55.80\nLS-0042,Lanternstay,R-0395,Hattie Mortensen,180.00,32.40\nLS-0043,Lanternstay,R-0401,Jasper Vance,1300.00,234.00\nLS-0044,Lanternstay,R-0404,Jasper Ostrander,360.00,64.80\nLS-0045,Lanternstay,R-0412,Odette Haddad,390.00,70.20\nLS-0046,Lanternstay,R-0419,Silas Halvorsen,140.50,25.29\nLS-0047,Lanternstay,R-0426,Birgit Bell,540.00,97.20\nLS-0048,Lanternstay,R-0434,Lucia Peralta,780.00,140.40\nLS-0049,Lanternstay,R-0441,Hollis Grieg,471.00,84.78\nLS-0050,Lanternstay,R-0447,Hattie Sorensen,702.50,126.45\nLS-0051,Lanternstay,R-0467,Mireille Nakata,280.00,50.40\nLS-0052,Lanternstay,R-0481,Vera Ashworth,1040.00,187.20\nLS-0053,Lanternstay,R-0484,Pavel Dufresne,165.00,29.70\nLS-0054,Lanternstay,R-0493,Nadia Grieg,420.00,75.60\nLS-0055,Lanternstay,R-0502,Elowen Quint,330.00,59.40\nLS-0056,Lanternstay,R-0506,Theo Kovac,140.00,25.20\nLS-0057,Lanternstay,R-0515,Ruben Crane,180.00,32.40\nLS-0058,Lanternstay,R-0525,Yuki Oyelaran,640.00,115.20\nLS-0059,Lanternstay,R-0529,Cordelia Trelawney,310.00,55.80\nLS-0060,Lanternstay,R-0537,Odette Oyelaran,281.00,50.58\nLS-0061,Lanternstay,R-0539,Maren Ferris,700.00,126.00\nLS-0062,Lanternstay,R-0545,Sylvie Petrov,465.00,83.70\nLS-0063,Lanternstay,R-0557,Maren Dufresne,420.00,75.60\nLS-0064,Lanternstay,R-0562,Maren Macready,842.00,151.56\nLS-0065,Lanternstay,R-0563,Yuki Kovac,310.00,55.80\nLS-0066,Lanternstay,R-0589,Roscoe Peralta,235.00,42.30\nLS-9003,Lanternstay,R-2103,Noor Haddad,428.00,77.04\nLS-9004,Lanternstay,R-2103,Noor Haddad,436.00,77.04\nLS-9114,Lanternstay,R-2114,Clement Dufresne,390.00,80.20\nLS-9115,Lanternstay,R-2115,Birgit Halvorsen,210.00,41.60\nLS-9116,Lanternstay,R-2116,Anders Grieg,185.00,35.75\nLS-9117,Lanternstay,R-2117,Lucia Solano,390.00,64.00\nTN-9119,TripNest Travel,R-2119,Mireille Fontaine,258.00,38.70\nTN-9120,TripNest Travel,R-2120,Oren Petrov,150.00,22.50\nWF-0001,Wayfarer Stays,R-0103,Yuki Haddad,640.00,96.00\nWF-0002,Wayfarer Stays,R-0114,Nadia Ferris,280.00,42.00\nWF-0003,Wayfarer Stays,R-0117,Bram Oyelaran,706.50,106.00\nWF-0004,Wayfarer Stays,R-0130,Maren Ashworth,260.00,39.00\nWF-0005,Wayfarer Stays,R-0138,Lucia Ferris,1040.00,156.00\nWF-9123,Wayfarer Stays,R-2104,Elowen Quint,351.00,\nWF-0006,Wayfarer Stays,R-0141,Leopold Solano,630.00,95.00\nWF-0007,Wayfarer Stays,R-0142,Maren Mortensen,640.00,96.00\nWF-0008,Wayfarer Stays,R-0146,Ruben Marchetti,195.00,30.00\nWF-0009,Wayfarer Stays,R-0165,Desmond Trelawney,560.00,84.00\nWF-0010,Wayfarer Stays,R-0172,Sylvie Halvorsen,641.00,97.00\nWF-0011,Wayfarer Stays,R-0173,Bram Kovac,155.00,24.00\nWF-0012,Wayfarer Stays,R-0181,Sylvie Vance,705.00,106.00\nWF-0013,Wayfarer Stays,R-0189,Ines Ashworth,310.00,47.00\nWF-0014,Wayfarer Stays,R-0198,Mireille Okafor,521.00,79.00\nWF-0015,Wayfarer Stays,R-0207,Ruben Ashworth,155.00,24.00\nWF-0016,Wayfarer Stays,R-0208,Maren Crane,140.00,21.00\nWF-0017,Wayfarer Stays,R-0210,Yuki Brandvold,280.00,42.00\nWF-0018,Wayfarer Stays,R-0214,Hollis Quint,942.00,142.00\nWF-0019,Wayfarer Stays,R-0229,Agnes Bell,140.50,22.00\nWF-0020,Wayfarer Stays,R-0243,Nadia Okafor,311.00,47.00\nWF-0021,Wayfarer Stays,R-0247,Petra Okafor,260.00,39.00\nWF-0022,Wayfarer Stays,R-0258,Tamar Fontaine,165.00,25.00\nWF-0023,Wayfarer Stays,R-0260,Wren Brandvold,827.50,125.00\nWF-0024,Wayfarer Stays,R-0262,Ines Lindgren,320.50,49.00\nWF-0025,Wayfarer Stays,R-0269,Linnea Lindgren,210.00,32.00\nWF-0026,Wayfarer Stays,R-0277,Saskia Ostrander,942.00,142.00\nWF-0027,Wayfarer Stays,R-0280,Hattie Dufresne,540.00,81.00\nWF-0028,Wayfarer Stays,R-0284,Tamar Dagostino,780.00,117.00\nWF-0029,Wayfarer Stays,R-0285,Linnea Macready,140.50,22.00\nWF-0030,Wayfarer Stays,R-0291,Desmond Ferris,390.00,59.00\nWF-0031,Wayfarer Stays,R-0298,Hattie Brandvold,720.00,108.00\nWF-0032,Wayfarer Stays,R-0300,Mireille Alvarez,390.00,59.00\nWF-0033,Wayfarer Stays,R-0308,Oren Nakata,360.00,54.00\nWF-0034,Wayfarer Stays,R-0314,Silas Kovac,825.00,124.00\nWF-0035,Wayfarer Stays,R-0321,Tamar Mortensen,1600.00,240.00\nWF-0036,Wayfarer Stays,R-0322,Leopold Crane,540.00,81.00\nWF-0037,Wayfarer Stays,R-0327,Leopold Macready,470.00,71.00\nWF-0038,Wayfarer Stays,R-0334,Noor Brandvold,260.50,40.00\nWF-0039,Wayfarer Stays,R-0337,Petra Petrov,260.00,39.00\nWF-0040,Wayfarer Stays,R-0343,Emmett Lindgren,195.00,30.00\nWF-0041,Wayfarer Stays,R-0348,Tamar Marchetti,420.00,63.00\nWF-0042,Wayfarer Stays,R-0354,Silas Ostrander,630.00,95.00\nWF-0043,Wayfarer Stays,R-0356,Otis Ostrander,280.00,42.00\nWF-0044,Wayfarer Stays,R-0358,Otis Lindgren,391.00,59.00\nWF-0045,Wayfarer Stays,R-0370,Petra Mortensen,320.00,48.00\nWF-0046,Wayfarer Stays,R-0374,Otis Solano,180.50,28.00\nWF-0047,Wayfarer Stays,R-0375,Leopold Dagostino,782.00,118.00\nWF-0048,Wayfarer Stays,R-0378,Noor Haddad,540.00,81.00\nWF-0049,Wayfarer Stays,R-0396,Noor Halvorsen,640.00,96.00\nWF-0050,Wayfarer Stays,R-0406,Casimir Ashworth,782.00,118.00\nWF-0051,Wayfarer Stays,R-0409,Oren Kovac,641.00,97.00\nWF-0052,Wayfarer Stays,R-0417,Tamar Bell,825.00,124.00\nWF-0053,Wayfarer Stays,R-0420,Gideon Solano,942.00,142.00\nWF-0054,Wayfarer Stays,R-0429,Nadia Sorensen,562.00,85.00\nWF-0055,Wayfarer Stays,R-0431,Ines Quint,180.00,27.00\nWF-0056,Wayfarer Stays,R-0440,Linnea Fontaine,311.00,47.00\nWF-0057,Wayfarer Stays,R-0444,Bram Ferris,210.00,32.00\nWF-0058,Wayfarer Stays,R-0462,Casimir Macready,310.00,47.00\nWF-0059,Wayfarer Stays,R-0470,Leopold Bell,722.00,109.00\nWF-0060,Wayfarer Stays,R-0474,Maren Oyelaran,155.00,24.00\nWF-0061,Wayfarer Stays,R-0477,Lucia Alvarez,977.50,147.00\nWF-0062,Wayfarer Stays,R-0491,Jasper Halvorsen,320.00,48.00\nWF-0063,Wayfarer Stays,R-0495,Agnes Quint,210.50,32.00\nWF-0064,Wayfarer Stays,R-0498,Wren Crane,620.00,93.00\nWF-0065,Wayfarer Stays,R-0501,Elowen Marchetti,540.00,81.00\nLS-9124,Lanternstay,R-2103,Noor Haddad,incl.,77.04\nWF-0066,Wayfarer Stays,R-0504,Vera Haddad,330.00,50.00\nWF-0067,Wayfarer Stays,R-0508,Silas Bell,420.00,63.00\nWF-0068,Wayfarer Stays,R-0512,Cordelia Haddad,360.00,54.00\nWF-0069,Wayfarer Stays,R-0519,Theo Grieg,260.00,39.00\nWF-0070,Wayfarer Stays,R-0524,Elowen Grieg,781.50,118.00\nWF-0071,Wayfarer Stays,R-0531,Clement Oyelaran,195.00,30.00\nWF-0072,Wayfarer Stays,R-0542,Agnes Bell,330.00,50.00\nWF-0073,Wayfarer Stays,R-0547,Petra Macready,782.00,118.00\nWF-0074,Wayfarer Stays,R-0549,Leopold Ostrander,420.00,63.00\nWF-0075,Wayfarer Stays,R-0552,Mireille Macready,720.00,108.00\nWF-0076,Wayfarer Stays,R-0556,Birgit Alvarez,1175.00,177.00\nWF-0077,Wayfarer Stays,R-0571,Noor Kovac,155.00,24.00\nWF-0078,Wayfarer Stays,R-0575,Oren Lindgren,235.00,36.00\nWF-0079,Wayfarer Stays,R-0578,Emmett Quint,1300.00,195.00\nWF-0080,Wayfarer Stays,R-0581,Otis Vance,496.50,75.00\nWF-0081,Wayfarer Stays,R-0584,Silas Halvorsen,706.50,106.00\nWF-0082,Wayfarer Stays,R-0592,Pavel Ferris,1040.00,156.00\nWF-0083,Wayfarer Stays,R-0593,Anders Okafor,330.00,50.00\nWF-9001,Wayfarer Stays,R-2101,Camille Ostrander,1600.00,240.00\nWF-9002,Wayfarer Stays,R-2102,Theo Brandvold,570.00,85.50\nWF-9005,Wayfarer Stays,R-2104,Elowen Quint,351.00,53.00\nWF-9006,Wayfarer Stays,R-2104,Elowen Quint,351.00,53.00\nWF-9110,Wayfarer Stays,R-2110,Marco Peralta,260.00,39.00\nWF-9111,Wayfarer Stays,R-2111,Hattie Whitlock,340.00,51.00\nWF-9112,Wayfarer Stays,R-2112,Desmond Okafor,302.00,45.30\nWF-9113,Wayfarer Stays,R-2113,Yuki Nakata,612.00,110.16\nWF-9118,Wayfarer Stays,R-2118,Fergus Macready,140.00,18.90\nWF-9121,Wayfarer Stays,,(not given),315.00,47.25\nWF-9121A,Wayfarer Stays,R-2121,Tamar Oyelaran,240.50,37.09\nWF-9122,Wayfarer Stays,W-20931,Petra Ferris,132.00,19.80\nWF-9155,Wayfarer Stays,R-2105,Ruben Alvarez,426.00,63.90\nWF-9156,Wayfarer Stays,R-2106,Saskia Mortensen,330.00,49.50\nWF-9157,Wayfarer Stays,R-2107,Pavel Kovac,582.00,87.30\nWF-9158,Wayfarer Stays,R-2108,Odette Lindgren,590.00,88.50\nWF-9159,Wayfarer Stays,R-2109,Linnea Sorensen,640.00,96.00\n";
+const SAMPLE_T = "Channel,Rate,Pay For\nWayfarer Stays,15,stays\nLanternstay,18,all bookings\n";
+const $=id=>document.getElementById(id); let A=null,B=null,C=null,last=null;
+const money=c=>(c<0?"-$":"$")+Math.abs(c/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function loaded(which,name,n){ $("state"+which).textContent="✓ "+name+" · "+n+" rows"; $("drop"+which).classList.add("loaded"); $("run").disabled=!(A&&B&&C); }
+function wire(which){
+  const read=f=>f.text().then(t=>{ if(which==="A")A=t; else if(which==="B")B=t; else C=t; loaded(which,f.name,Math.max(0,t.trim().split(/\r?\n/).length-1)); });
+  $("file"+which).addEventListener("change",e=>e.target.files[0]&&read(e.target.files[0]));
+  const d=$("drop"+which);
+  ["dragenter","dragover"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("over")}));
+  d.addEventListener("drop",e=>e.dataTransfer.files[0]&&read(e.dataTransfer.files[0]));
+}
+["A","B","C"].forEach(wire);
+function settings(){ return {lateCancelDays:+$("d_cancel").value, slack:+$("d_slack").value, floor:+$("d_floor").value}; }
+const HANGER={ "WRONG CHANNEL":["NOT YOUR GUEST","bad"], "BILLED TWICE":["BILLED TWICE","bad"],
+  "CANCELLED STAY BILLED":["NOBODY STAYED","bad"], "NO-SHOW BILLED":["NOBODY CAME","bad"],
+  "OVER THE RATE":["PAST THE RATE","bad"], "NO AGREEMENT ON FILE":["WHO ARE YOU?","warn"],
+  "NO RESERVATION ON FILE":["WHOSE STAY?","warn"] };
+function run(){
+  if(!(A&&B&&C)){alert("Load all three files (or try the sample inn).");return;}
+  let R;
+  try{ R=window.NA.audit(A,B,C,settings()); }catch(e){ alert(e.message); return; }
+  last=R; window.__done=false;
+  const ic={bad:"!",good:"✓",warn:"?"}[R.banner.level];
+  const leakRows=R.findings.filter(f=>f.leakAmt>0);
+  const doors=leakRows.concat(R.findings.filter(f=>f.leakAmt===0)).slice(0,11);
+  const moreN=R.findings.length+R.small.length-doors.length;
+  const doorHtml=R.findings.length?`<div class="card corridor fade"><div class="cap">The corridor — one door per finding</div><div class="doors" id="doors">`+
+    doors.map(f=>{const h=HANGER[f.flag]||["FLAGGED","bad"];
+      return `<div class="door"><div class="plate">${esc(f.line)}</div><div class="knob"></div><div class="hanger ${h[1]}">${h[0]}</div><div class="amt">${money(f.leakAmt>0?f.leakAmt:f.commission)}</div></div>`;}).join("")+
+    (moreN>0?`<div class="door more">+${moreN}</div>`:"")+`</div></div>`:"";
+  $("out").innerHTML=`<div class="banner ${R.banner.level} fade" id="banner"><div class="ic">${ic}</div><div><h2 id="bannerTitle">${esc(R.banner.title)}</h2><p>${esc(R.banner.text)}</p></div></div>`
+  +doorHtml
+  +`<div class="kpis fade">
+    <div class="card kpi"><div class="k">Commission billed</div><div class="v" id="k_billed">${money(R.money.billedTotal)}</div><div class="d">${R.counts.keptLines} lines kept · ${R.counts.held} held · ${R.counts.refusedStmt} refused</div></div>
+    <div class="card kpi hot"><div class="k">No agreement behind it</div><div class="v" id="k_leak">${money(R.money.leak)}</div><div class="d">${(R.leakPct_tenths/10).toFixed(1)}% of billed · ${R.counts.small} small item${R.counts.small===1?"":"s"} shelved below</div></div>
+    <div class="card kpi"><div class="k">Parked — identify first</div><div class="v" id="k_parked">${money(R.money.parkedTotal)}</div><div class="d">${R.counts.parkedNoAgreement+R.counts.parkedNoReservation} lines this audit will not guess at</div></div>
+    <div class="card kpi"><div class="k">Not on this statement yet</div><div class="v" id="k_notyet">${money(R.money.notYetBilledTotal)}</div><div class="d">${R.counts.notYetBilled} stayed booking${R.counts.notYetBilled===1?"":"s"} a future bill should carry</div></div>
+  </div>
+  <div class="chs fade">${R.perChannel.map(c=>`<div class="card ch"><b>${esc(c.channel)}</b><span class="t">${(c.rateBp%100?(c.rateBp/100).toFixed(2):c.rateBp/100)}% · pays on ${esc(c.payFor)}</span><span class="t">${c.lines} lines · ${money(c.commission)}</span><span class="leak ${c.leak>0?"hot":""}">${c.leak>0?money(c.leak)+" in question":"clean"}</span></div>`).join("")}</div>
+  <div class="sec"><h2>What needs a phone call</h2><span class="n" id="findN">${R.findings.length} findings</span></div>
+  <div class="card tablewrap fade"><table><thead><tr><th>Line</th><th>Guest / reservation</th><th>Finding</th><th style="text-align:right">In question</th></tr></thead><tbody id="findT">
+  ${R.findings.map(f=>`<tr><td><code>${esc(f.line)}</code></td><td>${esc(f.guest||"—")}<div class="why"><code>${esc(f.reservation||"—")}</code> · ${esc(f.channel)}</div></td><td><span class="chip ${f.leakAmt>0?"bad":"warn"}">${esc(f.flag)}</span><div class="why">${esc(f.why)}</div></td><td class="num">${money(f.leakAmt>0?f.leakAmt:f.commission)}</td></tr>`).join("")||'<tr><td colspan="4" class="why">Nothing to call about.</td></tr>'}</tbody></table></div>
+  <div class="grid2" style="margin-top:14px">
+    <div><div class="sec"><h2>The small-stuff shelf</h2><span class="n">${R.small.length} under the floor · ${money(R.money.smallLeak)}</span></div>
+    <ul class="card list" id="smallL">${R.small.map(f=>`<li><code>${esc(f.line)}</code><span><span class="chip bad">${esc(f.flag)}</span> ${esc(f.why)}</span><span style="margin-left:auto;font:700 12px var(--m)">${money(f.leakAmt)}</span></li>`).join("")||'<li>Empty.</li>'}</ul>
+    <div class="sec"><h2>In your favor</h2><span class="n">${R.underbilled.length} underbilled · ${money(R.money.underbilledTotal)}</span></div>
+    <ul class="card list" id="underL">${R.underbilled.map(u=>`<li><code>${esc(u.line)}</code><span>${esc(u.reservation)} billed under the agreed rate — their mistake, your money. Not added to anything.</span><span style="margin-left:auto;font:700 12px var(--m)">${money(u.amount)}</span></li>`).join("")||'<li>None.</li>'}</ul>
+    <div class="sec"><h2>Held — the same line twice</h2><span class="n">${R.held.length}</span></div>
+    <ul class="card list" id="heldL">${R.held.map(h=>`<li><code>${esc(h.line)}</code><span>identical twin of an earlier line for ${esc(h.id)} — counted once, shown here.</span></li>`).join("")||'<li>None.</li>'}</ul></div>
+    <div><div class="sec"><h2>Rows it refused to guess at</h2><span class="n">${R.refusedRes.length+R.refusedStmt.length+R.refusedTerms.length}</span></div>
+    <ul class="card list" id="refL">${[["reservations",R.refusedRes],["statement",R.refusedStmt],["terms",R.refusedTerms]].map(([f,arr])=>arr.map(x=>`<li><code>${f} ${x.line}</code><span>${esc(x.id)} — ${esc(x.reason)}</span></li>`).join("")).join("")||'<li>Nothing refused.</li>'}</ul>
+    <div class="sec"><h2>Self-audit</h2><span class="n">every run</span></div>
+    <div class="card audit" id="auditC">
+      <span class="chip ${R.recon.tie1?"good":"bad"}">reservations: kept + refused = rows ${R.recon.tie1?"✓":"✗"}</span>
+      <span class="chip ${R.recon.tie2?"good":"bad"}">statement: kept + held + refused = rows ${R.recon.tie2?"✓":"✗"}</span>
+      <span class="chip ${R.recon.tie3?"good":"bad"}">terms: kept + refused = rows ${R.recon.tie3?"✓":"✗"}</span>
+      <span class="chip ${R.recon.tie4?"good":"bad"}">one verdict per line ${R.recon.tie4?"✓":"✗"}</span>
+      <span class="chip ${R.recon.tie5?"good":"bad"}">leak re-adds to the cent ${R.recon.tie5?"✓":"✗"}</span>
+      <span class="chip ${R.recon.shareRes<=100&&R.recon.shareStmt<=100&&R.recon.shareTerms<=100?"good":"bad"}">refusals ≤ 10% per file</span>
+    </div>
+    <div class="sec"><h2>Still to be billed</h2><span class="n">${R.notYet.count} · ${money(R.notYet.total)}</span></div>
+    <ul class="card list" id="notyetL">${R.notYet.top.map(t=>`<li><code>${esc(t.reservation)}</code><span>${esc(t.guest)} — stayed, on no statement line yet. Expect ${money(t.expected)}.</span></li>`).join("")||'<li>None.</li>'}</ul></div>
+  </div>`;
+  $("csv").disabled=$("print").disabled=false;
+  window.__done=true;
+}
+$("sample").onclick=()=>{ A=SAMPLE_R;B=SAMPLE_S;C=SAMPLE_T;
+  loaded("A","sample-reservations.csv",A.trim().split("\n").length-1);
+  loaded("B","sample-statement.csv",B.trim().split("\n").length-1);
+  loaded("C","sample-terms.csv",C.trim().split("\n").length-1);
+  $("fict").style.display="inline-block"; window.__done=false; run(); };
+$("run").onclick=()=>{window.__done=false;run();};
+for(const id of ["d_cancel","d_slack","d_floor"]) $(id).addEventListener("change",()=>{ if(last){window.__done=false;run();} });
+$("csv").onclick=()=>{ if(!last)return;
+  const rows=[["line","reservation","guest","channel","flag","commission","in_question","why"]]
+    .concat(last.findings.concat(last.small).map(f=>[f.line,f.reservation,f.guest,f.channel,f.flag,(f.commission/100).toFixed(2),((f.leakAmt>0?f.leakAmt:f.commission)/100).toFixed(2),f.why]));
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const b=new Blob([csv],{type:"text/csv"});const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download="night_auditor_findings.csv";a.click();URL.revokeObjectURL(u); };
+$("print").onclick=()=>window.print();
+$("theme").onclick=()=>{const r=document.documentElement; r.dataset.theme = (r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches))?"light":"dark";};
+window.__loaded=true;
+</script>
+</body>
+</html>

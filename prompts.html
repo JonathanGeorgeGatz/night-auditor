@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Night Auditor — the exact prompts</title>
+<style>
+body{background:#f4efe6;color:#2a2026;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:900px;margin:0 auto;padding:30px 20px 70px}
+@media (prefers-color-scheme:dark){body{background:#171019;color:#efe6ea} section{background:#211826!important;border-color:#3a2c40!important} pre{background:#1a1220!important;border-color:#3a2c40!important}}
+h1{font-family:"Iowan Old Style",Charter,Georgia,serif;font-variant-caps:small-caps;font-size:30px}
+.sub{color:#6d6066;font-size:14.5px;margin:6px 0 22px}
+section{background:#fdfaf3;border:1px solid #e0d7c8;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+h2{font-size:17px;font-family:"Iowan Old Style",Charter,Georgia,serif;font-variant-caps:small-caps;margin:0}
+button{font:14px/1 inherit;font-weight:700;padding:10px 16px;border-radius:9px;border:1px solid #4b2a4f;background:#4b2a4f;color:#f6ead8;cursor:pointer;white-space:nowrap}
+button.done{background:#1e7a4f;border-color:#1e7a4f}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:#f1ebdd;border:1px solid #e4dccb;border-radius:9px;padding:12px 14px}
+a{color:#2e8c9e}
+</style></head><body>
+<h1>The Night Auditor — the exact prompts</h1>
+<div class="sub">Word for word, as sent in the episode. The build ran contract-first: SPEC.md was written before any code and the build prompt carries it. The two uncontracted asks are the before pictures — their builds ship in this kit, bugs intact. The tool itself: <a href="tool.html">open it here</a> · <a href="index.html">about this kit</a> · <a href="Night_Auditor_KIT.zip">download everything (zip)</a></div>
+<section><div class="head"><h2>The contract prompt — the rulebook rides along</h2><button data-t="p1">Copy this prompt</button></div><pre id="p1">Build me a single HTML file I can open in my browser, no internet, no account, that audits a
+booking channel&#x27;s commission statement against my own records. I run a small inn. The channels
+bill me every month and I pay on faith, because checking means comparing three files by hand.
+
+Data in: three CSVs.
+1) My reservations (the register of record): Reservation, Guest, Channel, Check In, Check Out,
+   Room Revenue, Status (stayed / cancelled / no-show), Cancelled On.
+2) The channel&#x27;s commission statement: Line, Channel, Reservation, Guest, Stay Revenue,
+   Commission.
+3) My terms, one row per channel: Channel, Rate, Pay For (stays / all bookings).
+
+The rules are attached as a written contract (SPEC.md) and they are not suggestions. The ones I
+care most about:
+- Money in integer cents everywhere, one documented rounding rule. Dates must be real calendar
+  days.
+- Every kept statement line gets EXACTLY ONE verdict, tried in a fixed order: no agreement on
+  file (parked), no reservation on file (parked), wrong channel (my register says the guest came
+  direct), billed twice, a cancellation or no-show billed under terms that pay on stays only,
+  billed over the agreed rate — where only the excess counts. Otherwise clean, or underbilled,
+  which is listed in my favor and added to nothing.
+- The allowed commission is always computed from MY register&#x27;s revenue, never from the
+  statement&#x27;s own number.
+- A line that repeats an earlier line to the cent is held and counted once. A row it can&#x27;t read
+  is refused out loud, with its file and line number. Never guess.
+- Three dials: how close to check-in a cancellation still owes commission (0 / 1 / 3 days);
+  rate-math forgiveness per line ($0 / $1 / $5); a small-stuff shelf ($0 / $5 / $25).
+- Re-sort any input file and every cent of the result must be identical.
+- The page audits itself on every run — rows tie per file, one verdict per line, the leak
+  re-adds to the cent — and if more than one row in ten of any file is refused, it prints
+  DO NOT TRUST THIS AUDIT and withholds the findings instead of defending them.
+
+Show the result like a hallway I can walk: a verdict banner, the totals, every finding with the
+sentence of the agreement it broke, the parked lines, the refused rows, and what the channel
+should still be billing me for stays it hasn&#x27;t invoiced yet.</pre></section><section><div class="head"><h2>Uncontracted ask #1 — the serene one (v1)</h2><button data-t="p2">Copy this prompt</button></div><pre id="p2">Read this commission statement CSV and tell me what I paid the booking channels this year and
+whether it looks right. Columns: Line, Channel, Reservation, Guest, Stay Revenue, Commission.
+My agreements run 15 to 18 percent.</pre></section><section><div class="head"><h2>Uncontracted ask #2 — the swing the other way (v2)</h2><button data-t="p3">Copy this prompt</button></div><pre id="p3">Here are my reservations CSV and the channels&#x27; commission statement CSV. Find every charge that
+has no real stay behind it — cancelled bookings, no-shows, anything billed that shouldn&#x27;t have
+been — and total up what they owe me back.</pre></section><section><div class="head"><h2>The second opinion</h2></div><pre id="p4">The episode also used an independent checker — the same contract implemented again in Python by
+a separate session, sharing no code with the page — run on the same three files. checker.py is
+in this folder. The first head-to-head stopped at one disagreement (a repeated line id whose
+first copy was unreadable), the contract gained a sentence, the page was corrected, and the full
+rematch compared 27,352 values across 210 runs without another split. When two implementations
+disagree, one of them is wrong, and it is worth finding out which before your channel rep does.</pre></section>
+<script>
+for(const b of document.querySelectorAll('button[data-t]')) b.addEventListener('click',()=>{
+  const ta=document.createElement('textarea');ta.value=document.getElementById(b.dataset.t).textContent;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);b.textContent='Copied';b.classList.add('done');
+  setTimeout(()=>{b.textContent='Copy this prompt';b.classList.remove('done')},3000);
+});
+</script></body></html>

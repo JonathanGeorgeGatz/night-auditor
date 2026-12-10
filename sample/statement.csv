@@ -1,0 +1,178 @@
+Line,Channel,Reservation,Guest,Stay Revenue,Commission
+LS-0001,Lanternstay,R-0122,Otis Alvarez,720.00,129.60
+LS-0002,Lanternstay,R-0139,Bram Macready,630.00,113.40
+LS-0003,Lanternstay,R-0143,Sylvie Kovac,420.00,75.60
+LS-0004,Lanternstay,R-0149,Roscoe Dufresne,640.00,115.20
+LS-0005,Lanternstay,R-0155,Oren Petrov,280.00,50.40
+LS-0006,Lanternstay,R-0160,Saskia Solano,210.00,37.80
+LS-0007,Lanternstay,R-0177,Mireille Petrov,641.00,115.38
+LS-0008,Lanternstay,R-0183,Tamar Lindgren,961.50,173.07
+LS-0009,Lanternstay,R-0192,Theo Vance,330.00,59.40
+LS-0010,Lanternstay,R-0203,Lucia Brandvold,180.00,32.40
+LS-0011,Lanternstay,R-0213,Ruben Sorensen,391.00,70.38
+LS-0012,Lanternstay,R-0215,Otis Peralta,1052.50,189.45
+LS-0013,Lanternstay,R-0221,Hollis Kovac,310.00,55.80
+LS-0014,Lanternstay,R-0227,Maren Ostrander,975.00,175.50
+LS-0015,Lanternstay,R-0231,Marco Hollander,780.00,140.40
+LS-0016,Lanternstay,R-0232,Hollis Ostrander,521.00,93.78
+LS-0017,Lanternstay,R-0233,Wren Lindgren,310.00,55.80
+LS-0018,Lanternstay,R-0236,Camille Haddad,210.00,37.80
+LS-0019,Lanternstay,R-0249,Saskia Trelawney,360.00,64.80
+LS-0013,Lanternstay,R-0221,Hollis Kovac,310.00,55.80
+LS-0020,Lanternstay,R-0251,Maren Halvorsen,180.00,32.40
+LS-0021,Lanternstay,R-0265,Desmond Whitlock,640.00,115.20
+LS-0022,Lanternstay,R-0267,Cordelia Oyelaran,520.00,93.60
+LS-0023,Lanternstay,R-0271,Silas Macready,330.00,59.40
+LS-0024,Lanternstay,R-0272,Linnea Oyelaran,1040.00,187.20
+LS-0025,Lanternstay,R-0288,Oren Mortensen,660.00,118.80
+LS-0026,Lanternstay,R-0294,Jasper Trelawney,420.00,75.60
+LS-0027,Lanternstay,R-0305,Silas Bell,1175.00,211.50
+LS-0028,Lanternstay,R-0316,Pavel Mortensen,586.50,105.57
+LS-0029,Lanternstay,R-0318,Vera Ferris,420.00,75.60
+LS-0030,Lanternstay,R-0324,Leopold Ostrander,541.50,97.47
+LS-0031,Lanternstay,R-0326,Hattie Vance,631.50,113.67
+LS-0032,Lanternstay,R-0331,Roscoe Ashworth,782.00,140.76
+LS-0033,Lanternstay,R-0347,Wren Grieg,471.00,84.78
+LS-0034,Lanternstay,R-0349,Jasper Dufresne,420.00,75.60
+LS-0035,Lanternstay,R-0359,Noor Kovac,320.00,57.60
+LS-0036,Lanternstay,R-0360,Bram Solano,1050.00,189.00
+LS-0037,Lanternstay,R-0361,Mireille Petrov,700.00,126.00
+LS-0038,Lanternstay,R-0371,Desmond Dagostino,420.00,75.60
+LS-0039,Lanternstay,R-0381,Theo Alvarez,470.00,84.60
+LS-0040,Lanternstay,R-0386,Wren Hollander,390.00,70.20
+LS-0041,Lanternstay,R-0388,Pavel Kovac,310.00,55.80
+LS-0042,Lanternstay,R-0395,Hattie Mortensen,180.00,32.40
+LS-0043,Lanternstay,R-0401,Jasper Vance,1300.00,234.00
+LS-0044,Lanternstay,R-0404,Jasper Ostrander,360.00,64.80
+LS-0045,Lanternstay,R-0412,Odette Haddad,390.00,70.20
+LS-0046,Lanternstay,R-0419,Silas Halvorsen,140.50,25.29
+LS-0047,Lanternstay,R-0426,Birgit Bell,540.00,97.20
+LS-0048,Lanternstay,R-0434,Lucia Peralta,780.00,140.40
+LS-0049,Lanternstay,R-0441,Hollis Grieg,471.00,84.78
+LS-0050,Lanternstay,R-0447,Hattie Sorensen,702.50,126.45
+LS-0051,Lanternstay,R-0467,Mireille Nakata,280.00,50.40
+LS-0052,Lanternstay,R-0481,Vera Ashworth,1040.00,187.20
+LS-0053,Lanternstay,R-0484,Pavel Dufresne,165.00,29.70
+LS-0054,Lanternstay,R-0493,Nadia Grieg,420.00,75.60
+LS-0055,Lanternstay,R-0502,Elowen Quint,330.00,59.40
+LS-0056,Lanternstay,R-0506,Theo Kovac,140.00,25.20
+LS-0057,Lanternstay,R-0515,Ruben Crane,180.00,32.40
+LS-0058,Lanternstay,R-0525,Yuki Oyelaran,640.00,115.20
+LS-0059,Lanternstay,R-0529,Cordelia Trelawney,310.00,55.80
+LS-0060,Lanternstay,R-0537,Odette Oyelaran,281.00,50.58
+LS-0061,Lanternstay,R-0539,Maren Ferris,700.00,126.00
+LS-0062,Lanternstay,R-0545,Sylvie Petrov,465.00,83.70
+LS-0063,Lanternstay,R-0557,Maren Dufresne,420.00,75.60
+LS-0064,Lanternstay,R-0562,Maren Macready,842.00,151.56
+LS-0065,Lanternstay,R-0563,Yuki Kovac,310.00,55.80
+LS-0066,Lanternstay,R-0589,Roscoe Peralta,235.00,42.30
+LS-9003,Lanternstay,R-2103,Noor Haddad,428.00,77.04
+LS-9004,Lanternstay,R-2103,Noor Haddad,436.00,77.04
+LS-9114,Lanternstay,R-2114,Clement Dufresne,390.00,80.20
+LS-9115,Lanternstay,R-2115,Birgit Halvorsen,210.00,41.60
+LS-9116,Lanternstay,R-2116,Anders Grieg,185.00,35.75
+LS-9117,Lanternstay,R-2117,Lucia Solano,390.00,64.00
+TN-9119,TripNest Travel,R-2119,Mireille Fontaine,258.00,38.70
+TN-9120,TripNest Travel,R-2120,Oren Petrov,150.00,22.50
+WF-0001,Wayfarer Stays,R-0103,Yuki Haddad,640.00,96.00
+WF-0002,Wayfarer Stays,R-0114,Nadia Ferris,280.00,42.00
+WF-0003,Wayfarer Stays,R-0117,Bram Oyelaran,706.50,106.00
+WF-0004,Wayfarer Stays,R-0130,Maren Ashworth,260.00,39.00
+WF-0005,Wayfarer Stays,R-0138,Lucia Ferris,1040.00,156.00
+WF-9123,Wayfarer Stays,R-2104,Elowen Quint,351.00,
+WF-0006,Wayfarer Stays,R-0141,Leopold Solano,630.00,95.00
+WF-0007,Wayfarer Stays,R-0142,Maren Mortensen,640.00,96.00
+WF-0008,Wayfarer Stays,R-0146,Ruben Marchetti,195.00,30.00
+WF-0009,Wayfarer Stays,R-0165,Desmond Trelawney,560.00,84.00
+WF-0010,Wayfarer Stays,R-0172,Sylvie Halvorsen,641.00,97.00
+WF-0011,Wayfarer Stays,R-0173,Bram Kovac,155.00,24.00
+WF-0012,Wayfarer Stays,R-0181,Sylvie Vance,705.00,106.00
+WF-0013,Wayfarer Stays,R-0189,Ines Ashworth,310.00,47.00
+WF-0014,Wayfarer Stays,R-0198,Mireille Okafor,521.00,79.00
+WF-0015,Wayfarer Stays,R-0207,Ruben Ashworth,155.00,24.00
+WF-0016,Wayfarer Stays,R-0208,Maren Crane,140.00,21.00
+WF-0017,Wayfarer Stays,R-0210,Yuki Brandvold,280.00,42.00
+WF-0018,Wayfarer Stays,R-0214,Hollis Quint,942.00,142.00
+WF-0019,Wayfarer Stays,R-0229,Agnes Bell,140.50,22.00
+WF-0020,Wayfarer Stays,R-0243,Nadia Okafor,311.00,47.00
+WF-0021,Wayfarer Stays,R-0247,Petra Okafor,260.00,39.00
+WF-0022,Wayfarer Stays,R-0258,Tamar Fontaine,165.00,25.00
+WF-0023,Wayfarer Stays,R-0260,Wren Brandvold,827.50,125.00
+WF-0024,Wayfarer Stays,R-0262,Ines Lindgren,320.50,49.00
+WF-0025,Wayfarer Stays,R-0269,Linnea Lindgren,210.00,32.00
+WF-0026,Wayfarer Stays,R-0277,Saskia Ostrander,942.00,142.00
+WF-0027,Wayfarer Stays,R-0280,Hattie Dufresne,540.00,81.00
+WF-0028,Wayfarer Stays,R-0284,Tamar Dagostino,780.00,117.00
+WF-0029,Wayfarer Stays,R-0285,Linnea Macready,140.50,22.00
+WF-0030,Wayfarer Stays,R-0291,Desmond Ferris,390.00,59.00
+WF-0031,Wayfarer Stays,R-0298,Hattie Brandvold,720.00,108.00
+WF-0032,Wayfarer Stays,R-0300,Mireille Alvarez,390.00,59.00
+WF-0033,Wayfarer Stays,R-0308,Oren Nakata,360.00,54.00
+WF-0034,Wayfarer Stays,R-0314,Silas Kovac,825.00,124.00
+WF-0035,Wayfarer Stays,R-0321,Tamar Mortensen,1600.00,240.00
+WF-0036,Wayfarer Stays,R-0322,Leopold Crane,540.00,81.00
+WF-0037,Wayfarer Stays,R-0327,Leopold Macready,470.00,71.00
+WF-0038,Wayfarer Stays,R-0334,Noor Brandvold,260.50,40.00
+WF-0039,Wayfarer Stays,R-0337,Petra Petrov,260.00,39.00
+WF-0040,Wayfarer Stays,R-0343,Emmett Lindgren,195.00,30.00
+WF-0041,Wayfarer Stays,R-0348,Tamar Marchetti,420.00,63.00
+WF-0042,Wayfarer Stays,R-0354,Silas Ostrander,630.00,95.00
+WF-0043,Wayfarer Stays,R-0356,Otis Ostrander,280.00,42.00
+WF-0044,Wayfarer Stays,R-0358,Otis Lindgren,391.00,59.00
+WF-0045,Wayfarer Stays,R-0370,Petra Mortensen,320.00,48.00
+WF-0046,Wayfarer Stays,R-0374,Otis Solano,180.50,28.00
+WF-0047,Wayfarer Stays,R-0375,Leopold Dagostino,782.00,118.00
+WF-0048,Wayfarer Stays,R-0378,Noor Haddad,540.00,81.00
+WF-0049,Wayfarer Stays,R-0396,Noor Halvorsen,640.00,96.00
+WF-0050,Wayfarer Stays,R-0406,Casimir Ashworth,782.00,118.00
+WF-0051,Wayfarer Stays,R-0409,Oren Kovac,641.00,97.00
+WF-0052,Wayfarer Stays,R-0417,Tamar Bell,825.00,124.00
+WF-0053,Wayfarer Stays,R-0420,Gideon Solano,942.00,142.00
+WF-0054,Wayfarer Stays,R-0429,Nadia Sorensen,562.00,85.00
+WF-0055,Wayfarer Stays,R-0431,Ines Quint,180.00,27.00
+WF-0056,Wayfarer Stays,R-0440,Linnea Fontaine,311.00,47.00
+WF-0057,Wayfarer Stays,R-0444,Bram Ferris,210.00,32.00
+WF-0058,Wayfarer Stays,R-0462,Casimir Macready,310.00,47.00
+WF-0059,Wayfarer Stays,R-0470,Leopold Bell,722.00,109.00
+WF-0060,Wayfarer Stays,R-0474,Maren Oyelaran,155.00,24.00
+WF-0061,Wayfarer Stays,R-0477,Lucia Alvarez,977.50,147.00
+WF-0062,Wayfarer Stays,R-0491,Jasper Halvorsen,320.00,48.00
+WF-0063,Wayfarer Stays,R-0495,Agnes Quint,210.50,32.00
+WF-0064,Wayfarer Stays,R-0498,Wren Crane,620.00,93.00
+WF-0065,Wayfarer Stays,R-0501,Elowen Marchetti,540.00,81.00
+LS-9124,Lanternstay,R-2103,Noor Haddad,incl.,77.04
+WF-0066,Wayfarer Stays,R-0504,Vera Haddad,330.00,50.00
+WF-0067,Wayfarer Stays,R-0508,Silas Bell,420.00,63.00
+WF-0068,Wayfarer Stays,R-0512,Cordelia Haddad,360.00,54.00
+WF-0069,Wayfarer Stays,R-0519,Theo Grieg,260.00,39.00
+WF-0070,Wayfarer Stays,R-0524,Elowen Grieg,781.50,118.00
+WF-0071,Wayfarer Stays,R-0531,Clement Oyelaran,195.00,30.00
+WF-0072,Wayfarer Stays,R-0542,Agnes Bell,330.00,50.00
+WF-0073,Wayfarer Stays,R-0547,Petra Macready,782.00,118.00
+WF-0074,Wayfarer Stays,R-0549,Leopold Ostrander,420.00,63.00
+WF-0075,Wayfarer Stays,R-0552,Mireille Macready,720.00,108.00
+WF-0076,Wayfarer Stays,R-0556,Birgit Alvarez,1175.00,177.00
+WF-0077,Wayfarer Stays,R-0571,Noor Kovac,155.00,24.00
+WF-0078,Wayfarer Stays,R-0575,Oren Lindgren,235.00,36.00
+WF-0079,Wayfarer Stays,R-0578,Emmett Quint,1300.00,195.00
+WF-0080,Wayfarer Stays,R-0581,Otis Vance,496.50,75.00
+WF-0081,Wayfarer Stays,R-0584,Silas Halvorsen,706.50,106.00
+WF-0082,Wayfarer Stays,R-0592,Pavel Ferris,1040.00,156.00
+WF-0083,Wayfarer Stays,R-0593,Anders Okafor,330.00,50.00
+WF-9001,Wayfarer Stays,R-2101,Camille Ostrander,1600.00,240.00
+WF-9002,Wayfarer Stays,R-2102,Theo Brandvold,570.00,85.50
+WF-9005,Wayfarer Stays,R-2104,Elowen Quint,351.00,53.00
+WF-9006,Wayfarer Stays,R-2104,Elowen Quint,351.00,53.00
+WF-9110,Wayfarer Stays,R-2110,Marco Peralta,260.00,39.00
+WF-9111,Wayfarer Stays,R-2111,Hattie Whitlock,340.00,51.00
+WF-9112,Wayfarer Stays,R-2112,Desmond Okafor,302.00,45.30
+WF-9113,Wayfarer Stays,R-2113,Yuki Nakata,612.00,110.16
+WF-9118,Wayfarer Stays,R-2118,Fergus Macready,140.00,18.90
+WF-9121,Wayfarer Stays,,(not given),315.00,47.25
+WF-9121A,Wayfarer Stays,R-2121,Tamar Oyelaran,240.50,37.09
+WF-9122,Wayfarer Stays,W-20931,Petra Ferris,132.00,19.80
+WF-9155,Wayfarer Stays,R-2105,Ruben Alvarez,426.00,63.90
+WF-9156,Wayfarer Stays,R-2106,Saskia Mortensen,330.00,49.50
+WF-9157,Wayfarer Stays,R-2107,Pavel Kovac,582.00,87.30
+WF-9158,Wayfarer Stays,R-2108,Odette Lindgren,590.00,88.50
+WF-9159,Wayfarer Stays,R-2109,Linnea Sorensen,640.00,96.00

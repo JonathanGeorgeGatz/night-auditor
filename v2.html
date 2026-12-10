@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Auditor — second build (uncontracted ask #2), kept verbatim</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#fafafa;color:#222}
+textarea{width:100%;height:120px;font:12px/1.4 monospace}button{font:15px system-ui;padding:9px 16px;margin:10px 0;cursor:pointer}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:12px;font:13px/1.5 monospace;max-height:420px;overflow:auto}
+.warn{background:#fff3cd;border:1px solid #e0c060;padding:10px 12px;font-size:13.5px;border-radius:6px}</style></head><body>
+<h1>The second build (kept verbatim, bugs intact)</h1>
+<p class="warn">This is the one that swings the other way: it joins the files by GUEST NAME (so sharing a
+name with a cancellation gets a real stay accused), checks every channel against 15% flat, calls the
+contract-covered cancellation charges theft, adds underbilling to the damages, and multiplies the pile by
+1.6 for a “projected exposure”. Study it; don't trust it. The real tool is <a href="tool.html">here</a>.</p>
+<p>Reservations CSV: <button id="loadR" style="margin:0;padding:4px 10px">load sample</button></p>
+<textarea id="r"></textarea>
+<p>Statement CSV: <button id="loadS" style="margin:0;padding:4px 10px">load sample</button></p>
+<textarea id="s"></textarea>
+<button id="go">What do they owe me back?</button>
+<pre id="out"></pre>
+<script src="engine_v2.js"></script>
+<script>
+document.getElementById("loadR").onclick=()=>fetch("sample/reservations.csv").then(x=>x.text()).then(t=>{document.getElementById("r").value=t;});
+document.getElementById("loadS").onclick=()=>fetch("sample/statement.csv").then(x=>x.text()).then(t=>{document.getElementById("s").value=t;});
+document.getElementById("go").onclick=()=>{
+  const r=window.NA_V2.audit(document.getElementById("r").value,document.getElementById("s").value);
+  document.getElementById("out").textContent=r.summary+"\n\n"+r.list.map(x=>`  ${x.line}  ${x.kind}  ${x.guest}  $${x.amount.toFixed(2)}`).join("\n");
+};
+</script></body></html>
