@@ -20,4 +20,5 @@ document.getElementById("go").onclick=()=>{
   const r=window.NA_V1.audit(document.getElementById("s").value);
   document.getElementById("out").textContent=r.summary+"\n\nBy channel:\n"+r.channels.map(c=>`  ${c.channel}: ${c.lines} lines, $${c.commission.toFixed(2)} (${c.effPct}%)`).join("\n");
 };
-</script></body></html>
+</script><script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
